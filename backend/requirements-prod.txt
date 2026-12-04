@@ -1,0 +1,6 @@
+# Extra dependencies for production mode (docker-compose: PostgreSQL + pgvector, Redis + RQ).
+-r requirements.txt
+psycopg[binary]>=3.1,<4.0
+pgvector>=0.3
+redis>=5.0
+rq>=1.16
