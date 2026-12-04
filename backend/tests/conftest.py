@@ -10,8 +10,18 @@ from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.config import Settings
+from app.ingestion.ocr import OcrEngine
 from app.main import create_app
 from app.storage.database import init_db, make_engine, make_session_factory
+
+
+@pytest.fixture(scope="session")
+def ocr_engine() -> OcrEngine:
+    """Real Tesseract engine from TESSERACT_CMD (env or repo ``.env``) or PATH; skips the test if absent."""
+    engine = OcrEngine(Settings().tesseract_cmd)
+    if not engine.available:
+        pytest.skip("Tesseract is not installed: set TESSERACT_CMD in .env or put tesseract on PATH")
+    return engine
 
 
 @pytest.fixture
