@@ -118,6 +118,6 @@ Each entry: the decision, the alternatives considered, and why.
 **Why:** the dataset's dollar invoices are USD; the choice is documented because `$` is ambiguous in general (AUD, CAD, ...).
 
 ## Gemini model names
-**Decision:** `.env.example` keeps `LLM_MODEL=gemini-2.5-flash` and `EMBEDDING_MODEL=gemini-embedding-001`; the code reads names only from settings. Both were confirmed in `client.models.list()` with google-genai 3.7.0 on 2026-12-05, which also lists newer flash models that can be swapped in via `.env`.
-**Alternatives:** hardcode a model; pick the newest preview.
-**Why:** stable, widely documented models with structured-output support; changing models is a one-line `.env` edit.
+**Decision:** `.env.example` sets `LLM_MODEL=gemini-3.5-flash-lite` and `EMBEDDING_MODEL=gemini-embedding-001`; the code reads names only from settings. On 2026-12-05 (google-genai 3.7.0) the API rejected `gemini-2.5-flash` with 404 "no longer available to new users" and recommended `gemini-3.5-flash-lite`; a probe call succeeded with it in ~2 s, with `gemini-3.5-flash` in ~25 s, while `gemini-3.8-flash` returned 503 (high demand). Both embedding models returned 3072-dim vectors. The opt-in live smoke test passes with these defaults.
+**Alternatives:** hardcode a model; use the newest/largest flash model.
+**Why:** a model that is actually available to this key, fast and cheap enough for per-invoice calls; switching models is a one-line `.env` edit.
