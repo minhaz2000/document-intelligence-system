@@ -3,10 +3,10 @@
 Upload invoices (PDF, scanned images, spreadsheets), extract structured data with an LLM plus a
 rule-based fallback, validate it, and search it through a REST API and a Next.js UI.
 
-> **Status:** Phase 2 of 8 — scaffold, configuration, models, storage/queue interfaces, health endpoint,
-> and document ingestion (type detection, PDF text/OCR, image preprocessing, spreadsheets, CSV,
-> corrupted-file handling). Extraction, validation, the full API, frontend, evaluation and docs
-> follow in later phases. This README is completed in the final phase.
+> **Status:** Phase 3 of 8 — scaffold, configuration, models, storage/queue interfaces, health endpoint,
+> document ingestion (type detection, PDF text/OCR, image preprocessing, spreadsheets, CSV,
+> corrupted-file handling), and extraction (invoice segmentation, rule-based and Gemini extractors,
+> grounding check). Validation, the full API, frontend, evaluation and docs follow in later phases. This README is completed in the final phase.
 
 ## Quick start (Windows, backend only)
 
@@ -36,7 +36,12 @@ cd backend
 ```
 
 OCR tests use the real Tesseract from `TESSERACT_CMD` (or PATH) and are skipped with a clear reason
-when it is not installed.
+when it is not installed. Unit tests mock the LLM. One opt-in smoke test calls the real Gemini API
+(needs `GEMINI_API_KEY` and `LLM_MODEL` in `.env`):
+
+```powershell
+$env:RUN_LIVE_LLM = "1"; .\.venv\Scripts\python -m pytest -q -m live
+```
 
 ## Repository layout (so far)
 
@@ -49,6 +54,8 @@ backend/app/
   queue/           base.py (shared job lifecycle), db_queue.py (local), rq_queue.py (Redis/RQ)
   ingestion/       detect.py (magic bytes), pdf.py (page streaming + OCR fallback), ocr.py (Tesseract),
                    image_preprocess.py, images.py (JPEG/PNG/TIFF frames), spreadsheet.py (XLSX/XLS/CSV)
+  extraction/      segmenter.py (multi-invoice split), rule_extractor.py, llm_extractor.py (Gemini),
+                   prompts.py, grounding.py (anti-hallucination), normalize.py, service.py (orchestration)
   api/health.py    GET /api/v1/health
   errors.py        uniform error JSON
   deps.py          settings + optional X-API-Key auth

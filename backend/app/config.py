@@ -48,6 +48,9 @@ class Settings(BaseSettings):
     llm_model: str | None = None
     embedding_model: str | None = None
     llm_max_retries: int = Field(default=3, ge=1)
+    llm_retry_base_seconds: float = Field(default=1.0, ge=0)
+    llm_timeout_seconds: float = Field(default=60.0, gt=0)
+    llm_max_chunk_chars: int = Field(default=30000, ge=1000)  # segment text above this is split into several calls
 
     # Validation
     validation_tolerance: float = Field(default=0.01, ge=0)

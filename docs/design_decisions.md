@@ -81,3 +81,43 @@ Each entry: the decision, the alternatives considered, and why.
 **Decision:** tests create real `.xls` workbooks with `xlwt`; the application reads them with `xlrd`.
 **Alternatives:** check in binary `.xls` fixtures.
 **Why:** the fixture content stays visible in the test source. `xlwt` is small and pure Python.
+
+## Segmentation by header keyword + changed invoice number
+**Decision:** a page starts a new invoice segment when its first 15 non-empty lines contain an invoice keyword ("Invoice", "Tax Invoice", "Bill No", "Inv") and a labelled invoice number that differs (ignoring case and punctuation) from the current segment's. Pages without a number, or repeating the current one, continue the segment. Segmentation is a generator over the page stream.
+**Alternatives:** one invoice per page; asking the LLM where invoices start.
+**Why:** multi-page invoices stay together, consecutive invoices split reliably, it costs no API calls and does not hold the document in memory. Known limit: a cover page before the first numbered invoice becomes its own (mostly empty) segment, which validation flags for review.
+
+## LLM output: strings, normalised by us, then grounded
+**Decision:** Gemini is called with temperature 0, a system prompt that forbids guessing or computing values, and a JSON schema in which every scalar is `string | null` (amounts as plain decimal strings, dates as ISO). Our code parses amounts to `Decimal` (JSON floats are never used for money), dates and currency codes. Then every scalar and line-item value must be found in the segment text (`grounding.py`): text by normalised substring, numbers against every number in the text under any separator convention, dates against every date written in any supported format, currency by code or symbol. Ungrounded values become null with confidence 0 and an `UNGROUNDED_VALUE` warning.
+**Alternatives:** numeric JSON types; trusting the model; fuzzy matching.
+**Why:** strings avoid float rounding of money; grounding turns hallucinations (including "helpful" computed totals) into visible, reviewable gaps. Exact-after-normalisation matching was preferred over fuzzy matching so a near-miss OCR correction is reported rather than silently accepted.
+
+## Confidence scores
+**Decision:** LLM field confidence is the model's self-reported 0–1 value (0.8 if it gives none); rule values get 0.8 when found next to a label and 0.5 when found by position only (e.g. supplier = first line); spreadsheet cells get 1.0. For OCR'd segments every confidence is multiplied by the lowest page OCR confidence. When the rule extractor finds a different value than the LLM, the LLM's confidence is multiplied by 0.7.
+**Alternatives:** token log-probabilities; a calibrated model.
+**Why:** simple, explainable signals that push uncertain fields under `LOW_CONFIDENCE_THRESHOLD` (review) instead of hiding them. They are heuristics, not calibrated probabilities, and the evaluation report measures how well they track accuracy.
+
+## Rules as fallback and cross-check
+**Decision:** the rule extractor always runs. Without an LLM, or when the LLM fails after retries, its result is used. With an LLM result, rules fill fields the LLM left null (marked `field_source = rules`) and lower confidence where they disagree. Retries use exponential backoff (`LLM_RETRY_BASE_SECONDS * 2^(n-1)`, `LLM_MAX_RETRIES` attempts); HTTP 400/401/403/404 are not retried because repeating them cannot succeed.
+**Alternatives:** LLM only; rules only as fallback.
+**Why:** the pipeline never stops on an API outage or missing key, and a value the LLM dropped as ungrounded can still be recovered from the text when a label clearly identifies it.
+
+## Long segments are chunked
+**Decision:** segment text over `LLM_MAX_CHUNK_CHARS` (default 30 000, roughly 7–8k tokens) is split on line boundaries into several calls; per field the most confident value wins (header fields prefer earlier chunks, money fields later chunks, where totals usually are) and line items are concatenated.
+**Alternatives:** send the whole segment; summarise first.
+**Why:** bounded request size and cost per call, while a multi-page invoice's header and totals are still both seen.
+
+## Ambiguous numeric dates read day-first
+**Decision:** `03/04/2026` is 3 April 2026 unless only the month-first reading is valid (`12/25/2026`). Grounding accepts either reading.
+**Alternatives:** month-first; configurable locale.
+**Why:** the target market (Bangladesh) and EUR suppliers write day-first. The prompt tells the model the same rule so LLM and rules agree.
+
+## `$` read as USD
+**Decision:** currency is taken from an ISO code in the text, else from an unambiguous symbol/word (`৳`/`Tk`/`Taka` → BDT, `€` → EUR, `£` → GBP); a bare `$` maps to USD. With no code or symbol, currency is null.
+**Alternatives:** leave `$` null.
+**Why:** the dataset's dollar invoices are USD; the choice is documented because `$` is ambiguous in general (AUD, CAD, ...).
+
+## Gemini model names
+**Decision:** `.env.example` keeps `LLM_MODEL=gemini-2.5-flash` and `EMBEDDING_MODEL=gemini-embedding-001`; the code reads names only from settings. Both were confirmed in `client.models.list()` with google-genai 3.7.0 on 2026-12-05, which also lists newer flash models that can be swapped in via `.env`.
+**Alternatives:** hardcode a model; pick the newest preview.
+**Why:** stable, widely documented models with structured-output support; changing models is a one-line `.env` edit.
