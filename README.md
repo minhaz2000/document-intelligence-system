@@ -30,7 +30,6 @@ Developed with Claude Code (AI-assisted) under the candidate's direction and rev
 ## Architecture
 
 ```mermaid
-```mermaid
 flowchart LR
     UI["Next.js UI"] -->|"upload"| API["FastAPI REST API"]
     API --> FS[("File storage")]
@@ -45,7 +44,6 @@ flowchart LR
     W6 --> W7["Index for search"]
     W7 --> DB
     UI -->|"results, search, corrections"| API
-```
 ```
 
 Local mode (default, used for all testing): SQLite + FTS5, numpy vector search, a database job table
