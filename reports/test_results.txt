@@ -1,0 +1,9 @@
+........................................................................ [ 23%]
+............................................................ss.......... [ 46%]
+........................................................................ [ 70%]
+........................................................................ [ 93%]
+...................                                                      [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_llm_live.py:46: live LLM test: set RUN_LIVE_LLM=1 (needs GEMINI_API_KEY, LLM_MODEL and EMBEDDING_MODEL)
+SKIPPED [1] tests\test_llm_live.py:61: live LLM test: set RUN_LIVE_LLM=1 (needs GEMINI_API_KEY, LLM_MODEL and EMBEDDING_MODEL)
+305 passed, 2 skipped in 75.47s (0:01:15)

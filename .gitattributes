@@ -1,0 +1,9 @@
+# Binary document formats must never get line-ending conversion
+*.pdf binary
+*.xlsx binary
+*.xls binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.tif binary
+*.tiff binary

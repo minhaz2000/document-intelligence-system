@@ -3,11 +3,10 @@
 Upload invoices (PDF, scanned images, spreadsheets), extract structured data with an LLM plus a
 rule-based fallback, validate it, and search it through a REST API and a Next.js UI.
 
-> **Status:** Phase 5 of 8 — backend complete: ingestion (type detection, PDF text/OCR, image
-> preprocessing, spreadsheets, CSV, corrupted-file handling), extraction (segmentation, Gemini + rules,
-> grounding), validation (rules, duplicates, cross-verification), worker with retries, the full REST API,
-> and keyword / semantic / hybrid search. Frontend, evaluation and final docs follow in later phases.
-> This README is completed in the final phase.
+> **Status:** Phases 1-5 and 7 of 8 done: ingestion, extraction (Gemini + rules + grounding), validation,
+> worker, full REST API and search; synthetic dataset generator and evaluation (results below, measured
+> by `scripts/evaluate.py`). **The Next.js frontend (Phase 6) is not built yet.** Final docs follow in
+> Phase 8; this README is completed then.
 
 ## Quick start (Windows, backend only)
 
@@ -87,6 +86,37 @@ extraction and embeddings (need `GEMINI_API_KEY`, `LLM_MODEL` and `EMBEDDING_MOD
 $env:RUN_LIVE_LLM = "1"; .\.venv\Scripts\python -m pytest -q -m live
 ```
 
+## Evaluation results
+
+Synthetic dataset (`scripts/generate_dataset.py --n 60 --seed 42`) run through the real pipeline by
+`scripts/evaluate.py --mode both`. The table below is written by that script.
+
+```powershell
+cd backend
+.\.venv\Scripts\python ..\scripts\generate_dataset.py --n 60 --seed 42   # data/files + data/ground_truth.json
+.\.venv\Scripts\python ..\scripts\evaluate.py --mode rules               # offline; or llm / both (needs GEMINI_API_KEY)
+```
+
+The full report (per-field accuracy, accuracy by file type and noise level, line items, issue detection,
+timing, per-file statuses and generated limitations) is in
+[reports/evaluation.md](reports/evaluation.md), with raw numbers in `reports/evaluation.json`.
+
+<!-- EVALUATION:START -->
+_Copied by `scripts/evaluate.py` on 2026-12-05 12:39:15 (UTC); full report: [reports/evaluation.md](reports/evaluation.md)._
+
+| Metric | rules | llm |
+|---|---|---|
+| Overall field accuracy | 85.9% (504 fields) | 88.7% (504 fields) |
+| Line items precision / recall / F1 | 97.3% / 71.4% / 82.4% | 88.9% / 78.8% / 83.5% |
+| Validation issues precision / recall | 34.0% / 72.7% | 40.9% / 81.8% |
+| Invoices found | 63 / 63 (+0 spurious) | 63 / 63 (+0 spurious) |
+| Document success rate | 100.0% | 100.0% |
+| Document failure rate (all files) | 11.5% | 11.5% |
+| Bad files failed with a message | 100.0% | 100.0% |
+| Time per document mean / p50 / p95 | 5.81 s / 4.83 s / 16.43 s | 13.28 s / 9.41 s / 43.34 s |
+| Time per page mean / p50 / p95 | 5.66 s / 4.83 s / 16.43 s | 12.01 s / 9.12 s / 38.52 s |
+<!-- EVALUATION:END -->
+
 ## Repository layout (so far)
 
 ```
@@ -109,6 +139,8 @@ backend/app/
   errors.py        uniform error JSON
   deps.py          settings, session, queue, storage, search + optional X-API-Key auth
 backend/tests/     pytest suite
+scripts/           generate_dataset.py (synthetic invoices + ground truth), evaluate.py (metrics report)
+reports/           evaluation.md / evaluation.json / test_results.txt (generated)
 docs/design_decisions.md
 ```
 

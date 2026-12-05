@@ -42,7 +42,7 @@ _TAX_EXCLUDE = re.compile(r"tax\s+invoice|before\s+tax|incl|excl|\b(?:id|no|numb
 _PERCENT = re.compile(r"\d+(?:[.,]\d+)?\s*%")
 _MONEY = re.compile(r"-?\(?\d[\d,.]*\d\)?|-?\d")
 _FIELD_CUT = re.compile(
-    r"\s{3,}|\t|\s\|\s|\b(?:bill(?:ed)?\s+to|ship\s+to|invoice|date|customer|client|from|supplier|vendor|phone|tel|email|address|vat|tax)\b\s*[:#]",
+    r"\s{3,}|\t|\s\|\s|\b(?:bill(?:ed)?\s+to|ship\s+to|invoice(?:\s+(?:no|number|date))?|date|customer|client|from|supplier|vendor|phone|tel|email|address|vat|tax)\b\s*[:#]",
     re.IGNORECASE,
 )
 _KEYWORD_LINE = re.compile(r"\b(?:tax\s+)?invoice\b|\bbill\b|\breceipt\b|\bpage\s+\d", re.IGNORECASE)
@@ -113,8 +113,13 @@ def _name(text: str) -> str | None:
 
 
 def _supplier_from_header(lines: list[str]) -> str | None:
-    """Fallback: the first name-like line at the top of the invoice, ignoring "INVOICE" titles."""
+    """Fallback: the first name-like line at the top of the invoice, ignoring "INVOICE" titles, customer
+    lines ("Bill To: ...") and line-item rows. Stops at the line-item table header."""
     for line in lines[:8]:
+        if _LINE_HEADER.search(line):
+            break
+        if _CUSTOMER_LABEL.search(line) or _LINE_ITEM_ROW.match(line):
+            continue
         candidate = _KEYWORD_LINE.sub(" ", line)
         if candidate.strip() != line.strip() and not candidate.strip(" :#-|"):
             continue  # line was only a title like "TAX INVOICE"

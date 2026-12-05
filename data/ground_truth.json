@@ -1,0 +1,3095 @@
+{
+  "generator": {
+    "script": "scripts/generate_dataset.py",
+    "n": 60,
+    "seed": 42,
+    "scan_dpi": 200,
+    "noise_levels": {
+      "clean": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        92
+      ],
+      "low": [
+        0.6,
+        8.0,
+        0.85,
+        0.4,
+        85
+      ],
+      "medium": [
+        1.5,
+        18.0,
+        0.65,
+        0.8,
+        70
+      ],
+      "high": [
+        2.8,
+        30.0,
+        0.45,
+        1.2,
+        55
+      ]
+    }
+  },
+  "issue_codes_scored": [
+    "MISSING_FIELD",
+    "INVALID_DATE",
+    "LINE_ITEM_MISMATCH",
+    "SUBTOTAL_MISMATCH",
+    "TOTAL_MISMATCH",
+    "DUPLICATE_INVOICE",
+    "DUPLICATE_FILE"
+  ],
+  "files": [
+    {
+      "file": "files/g047_digital.pdf",
+      "carrier": "digital_pdf",
+      "file_type": "pdf",
+      "noise": null,
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G047",
+          "invoice_number": "BL/25/347",
+          "invoice_date": "2025-03-22",
+          "supplier_name": "Karnaphuli Packaging Ltd",
+          "customer_name": "Nimbus Retail Ltd",
+          "subtotal": "10904.24",
+          "tax": "872.34",
+          "total": "11776.58",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Consulting hours",
+              "quantity": "40",
+              "unit_price": "67.03",
+              "amount": "2681.20"
+            },
+            {
+              "description": "Laptop stand",
+              "quantity": "14",
+              "unit_price": "411.93",
+              "amount": "5767.02"
+            },
+            {
+              "description": "Ballpoint pens box",
+              "quantity": "14",
+              "unit_price": "175.43",
+              "amount": "2456.02"
+            }
+          ],
+          "template": "C",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 0
+    },
+    {
+      "file": "files/g048_digital.pdf",
+      "carrier": "digital_pdf",
+      "file_type": "pdf",
+      "noise": null,
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G048",
+          "invoice_number": "BL/25/348",
+          "invoice_date": null,
+          "supplier_name": "Sundarban Fresh Foods Ltd",
+          "customer_name": "Riverside Care Home",
+          "subtotal": "407236.64",
+          "tax": "30542.75",
+          "total": "437779.39",
+          "currency": "BDT",
+          "line_items": [
+            {
+              "description": "Printer paper A4 ream",
+              "quantity": "29",
+              "unit_price": "7308.58",
+              "amount": "211948.82"
+            },
+            {
+              "description": "Office chair",
+              "quantity": "39",
+              "unit_price": "5007.38",
+              "amount": "195287.82"
+            }
+          ],
+          "template": "A",
+          "planted": [
+            "missing_invoice_date"
+          ],
+          "duplicate_of": null,
+          "expected_issues": [
+            {
+              "code": "MISSING_FIELD",
+              "field": "invoice_date"
+            }
+          ]
+        }
+      ],
+      "upload_order": 1
+    },
+    {
+      "file": "files/g049_digital.pdf",
+      "carrier": "digital_pdf",
+      "file_type": "pdf",
+      "noise": null,
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G049",
+          "invoice_number": "BL/25/349",
+          "invoice_date": "2025-08-06",
+          "supplier_name": "Rivergate Industrial Supply",
+          "customer_name": "Silverline Pharmacy",
+          "subtotal": "2630.55",
+          "tax": "210.44",
+          "total": "2840.99",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Water dispenser rental",
+              "quantity": "15",
+              "unit_price": "175.37",
+              "amount": "2630.55"
+            }
+          ],
+          "template": "B",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 2
+    },
+    {
+      "file": "files/g050_digital.pdf",
+      "carrier": "digital_pdf",
+      "file_type": "pdf",
+      "noise": null,
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G050",
+          "invoice_number": "BL/25/350",
+          "invoice_date": "2025-08-28",
+          "supplier_name": "Copperfield Hardware Co",
+          "customer_name": "Riverside Care Home",
+          "subtotal": "333627.11",
+          "tax": "25022.03",
+          "total": "358674.64",
+          "currency": "BDT",
+          "line_items": [
+            {
+              "description": "USB keyboard",
+              "quantity": "11",
+              "unit_price": "8391.31",
+              "amount": "92304.41"
+            },
+            {
+              "description": "Nitrile gloves box",
+              "quantity": "20",
+              "unit_price": "6319.48",
+              "amount": "126389.60"
+            },
+            {
+              "description": "Ballpoint pens box",
+              "quantity": "37",
+              "unit_price": "3106.30",
+              "amount": "114933.10"
+            }
+          ],
+          "template": "C",
+          "planted": [
+            "total_mismatch"
+          ],
+          "duplicate_of": null,
+          "expected_issues": [
+            {
+              "code": "TOTAL_MISMATCH",
+              "field": "total"
+            }
+          ]
+        }
+      ],
+      "upload_order": 3
+    },
+    {
+      "file": "files/g051_digital.pdf",
+      "carrier": "digital_pdf",
+      "file_type": "pdf",
+      "noise": null,
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G051",
+          "invoice_number": "BL/26/351",
+          "invoice_date": "2026-01-14",
+          "supplier_name": "Rivergate Industrial Supply",
+          "customer_name": "Silverline Pharmacy",
+          "subtotal": "8653.71",
+          "tax": "692.30",
+          "total": "9346.01",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Bandage roll",
+              "quantity": "29",
+              "unit_price": "54.71",
+              "amount": "1586.59"
+            },
+            {
+              "description": "Delivery charge",
+              "quantity": "39",
+              "unit_price": "28.12",
+              "amount": "1096.68"
+            },
+            {
+              "description": "Thermometer digital",
+              "quantity": "28",
+              "unit_price": "213.23",
+              "amount": "5970.44"
+            }
+          ],
+          "template": "A",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 4
+    },
+    {
+      "file": "files/g052_digital.pdf",
+      "carrier": "digital_pdf",
+      "file_type": "pdf",
+      "noise": null,
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G052",
+          "invoice_number": "BL/26/352",
+          "invoice_date": "2026-07-29",
+          "supplier_name": "Alpenhof Maschinenbau GmbH",
+          "customer_name": "Summit Diagnostics",
+          "subtotal": "28730.90",
+          "tax": "5746.18",
+          "total": "34472.58",
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Printer paper A4 ream",
+              "quantity": "12",
+              "unit_price": "310.34",
+              "amount": "3724.08"
+            },
+            {
+              "description": "Water dispenser rental",
+              "quantity": "34",
+              "unit_price": "291.81",
+              "amount": "9921.54"
+            },
+            {
+              "description": "Cardboard boxes large",
+              "quantity": "18",
+              "unit_price": "120.94",
+              "amount": "2176.92"
+            },
+            {
+              "description": "Consulting hours",
+              "quantity": "38",
+              "unit_price": "287.66",
+              "amount": "10931.08"
+            },
+            {
+              "description": "Ballpoint pens box",
+              "quantity": "32",
+              "unit_price": "61.79",
+              "amount": "1977.28"
+            }
+          ],
+          "template": "B",
+          "planted": [
+            "total_mismatch"
+          ],
+          "duplicate_of": null,
+          "expected_issues": [
+            {
+              "code": "TOTAL_MISMATCH",
+              "field": "total"
+            }
+          ]
+        }
+      ],
+      "upload_order": 5
+    },
+    {
+      "file": "files/g053_digital.pdf",
+      "carrier": "digital_pdf",
+      "file_type": "pdf",
+      "noise": null,
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G053",
+          "invoice_number": "BL/26/353",
+          "invoice_date": "2026-02-15",
+          "supplier_name": "Alpenhof Maschinenbau GmbH",
+          "customer_name": "Riverside Care Home",
+          "subtotal": "323151.86",
+          "tax": "48472.78",
+          "total": "371624.64",
+          "currency": "BDT",
+          "line_items": [
+            {
+              "description": "Cleaning service hours",
+              "quantity": "32",
+              "unit_price": "3102.18",
+              "amount": "99269.76"
+            },
+            {
+              "description": "Office chair",
+              "quantity": "26",
+              "unit_price": "8610.85",
+              "amount": "223882.10"
+            }
+          ],
+          "template": "C",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 6
+    },
+    {
+      "file": "files/g054_digital.pdf",
+      "carrier": "digital_pdf",
+      "file_type": "pdf",
+      "noise": null,
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G054",
+          "invoice_number": "TI265378",
+          "invoice_date": null,
+          "supplier_name": "Karnaphuli Packaging Ltd",
+          "customer_name": "Riverside Care Home",
+          "subtotal": "592759.28",
+          "tax": "44456.95",
+          "total": "637216.23",
+          "currency": "BDT",
+          "line_items": [
+            {
+              "description": "Bandage roll",
+              "quantity": "30",
+              "unit_price": "4413.21",
+              "amount": "132396.30"
+            },
+            {
+              "description": "Printer paper A4 ream",
+              "quantity": "4",
+              "unit_price": "2046.94",
+              "amount": "8187.76"
+            },
+            {
+              "description": "Water dispenser rental",
+              "quantity": "34",
+              "unit_price": "3873.53",
+              "amount": "131700.02"
+            },
+            {
+              "description": "Delivery charge",
+              "quantity": "40",
+              "unit_price": "8011.88",
+              "amount": "320475.20"
+            }
+          ],
+          "template": "A",
+          "planted": [
+            "missing_invoice_date"
+          ],
+          "duplicate_of": null,
+          "expected_issues": [
+            {
+              "code": "MISSING_FIELD",
+              "field": "invoice_date"
+            }
+          ]
+        }
+      ],
+      "upload_order": 7
+    },
+    {
+      "file": "files/g055_digital.pdf",
+      "carrier": "digital_pdf",
+      "file_type": "pdf",
+      "noise": null,
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G055",
+          "invoice_number": "BL/26/355",
+          "invoice_date": "2026-10-10",
+          "supplier_name": "Meghna Office Supplies Ltd",
+          "customer_name": "Kingfisher Hotels Ltd",
+          "subtotal": "453418.43",
+          "tax": "68012.76",
+          "total": "521431.19",
+          "currency": "BDT",
+          "line_items": [
+            {
+              "description": "Steel shelving unit",
+              "quantity": "8",
+              "unit_price": "382.71",
+              "amount": "3061.68"
+            },
+            {
+              "description": "Rice 25kg bag",
+              "quantity": "39",
+              "unit_price": "8461.41",
+              "amount": "329994.99"
+            },
+            {
+              "description": "Thermometer digital",
+              "quantity": "16",
+              "unit_price": "7522.61",
+              "amount": "120361.76"
+            }
+          ],
+          "template": "B",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 8
+    },
+    {
+      "file": "files/g056_digital.pdf",
+      "carrier": "digital_pdf",
+      "file_type": "pdf",
+      "noise": null,
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G056",
+          "invoice_number": "INV-2026-1056",
+          "invoice_date": "2026-05-30",
+          "supplier_name": "Greenleaf Logistics",
+          "customer_name": "Riverside Care Home",
+          "subtotal": "54973.76",
+          "tax": "8246.06",
+          "total": "63219.82",
+          "currency": "BDT",
+          "line_items": [
+            {
+              "description": "Steel shelving unit",
+              "quantity": "8",
+              "unit_price": "6871.72",
+              "amount": "54973.76"
+            }
+          ],
+          "template": "C",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 9
+    },
+    {
+      "file": "files/g057_digital.pdf",
+      "carrier": "digital_pdf",
+      "file_type": "pdf",
+      "noise": null,
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G057",
+          "invoice_number": "TI265399",
+          "invoice_date": "2026-01-02",
+          "supplier_name": "Sundarban Fresh Foods Ltd",
+          "customer_name": "Riverside Care Home",
+          "subtotal": "21721.36",
+          "tax": "1086.07",
+          "total": "22807.43",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Hand sanitizer 500ml",
+              "quantity": "25",
+              "unit_price": "126.91",
+              "amount": "3172.75"
+            },
+            {
+              "description": "Steel shelving unit",
+              "quantity": "39",
+              "unit_price": "335.08",
+              "amount": "13068.12"
+            },
+            {
+              "description": "Delivery charge",
+              "quantity": "9",
+              "unit_price": "47.75",
+              "amount": "429.75"
+            },
+            {
+              "description": "USB keyboard",
+              "quantity": "18",
+              "unit_price": "273.93",
+              "amount": "4930.74"
+            }
+          ],
+          "template": "A",
+          "planted": [
+            "subtotal_mismatch"
+          ],
+          "duplicate_of": null,
+          "expected_issues": [
+            {
+              "code": "SUBTOTAL_MISMATCH",
+              "field": "subtotal"
+            }
+          ]
+        }
+      ],
+      "upload_order": 10
+    },
+    {
+      "file": "files/g058_digital.pdf",
+      "carrier": "digital_pdf",
+      "file_type": "pdf",
+      "noise": null,
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G058",
+          "invoice_number": "BL/26/358",
+          "invoice_date": "2026-08-31",
+          "supplier_name": "Copperfield Hardware Co",
+          "customer_name": "Kingfisher Hotels Ltd",
+          "subtotal": "38598.56",
+          "tax": "7333.73",
+          "total": "45932.29",
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Thermometer digital",
+              "quantity": "22",
+              "unit_price": "363.70",
+              "amount": "8001.40"
+            },
+            {
+              "description": "USB keyboard",
+              "quantity": "35",
+              "unit_price": "249.20",
+              "amount": "8722.00"
+            },
+            {
+              "description": "Steel shelving unit",
+              "quantity": "30",
+              "unit_price": "212.88",
+              "amount": "6386.40"
+            },
+            {
+              "description": "Delivery charge",
+              "quantity": "13",
+              "unit_price": "158.50",
+              "amount": "2060.50"
+            },
+            {
+              "description": "Cooking oil 5L",
+              "quantity": "37",
+              "unit_price": "252.98",
+              "amount": "9360.26"
+            },
+            {
+              "description": "Software licence annual",
+              "quantity": "15",
+              "unit_price": "271.20",
+              "amount": "4068.00"
+            }
+          ],
+          "template": "B",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 11
+    },
+    {
+      "file": "files/g059_digital.pdf",
+      "carrier": "digital_pdf",
+      "file_type": "pdf",
+      "noise": null,
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G059",
+          "invoice_number": "TI265413",
+          "invoice_date": "2026-11-16",
+          "supplier_name": "Copperfield Hardware Co",
+          "customer_name": "Kingfisher Hotels Ltd",
+          "subtotal": "18123.29",
+          "tax": "3624.66",
+          "total": "21747.95",
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "USB keyboard",
+              "quantity": "22",
+              "unit_price": "67.77",
+              "amount": "1490.94"
+            },
+            {
+              "description": "Thermometer digital",
+              "quantity": "29",
+              "unit_price": "67.34",
+              "amount": "1952.86"
+            },
+            {
+              "description": "Ballpoint pens box",
+              "quantity": "34",
+              "unit_price": "301.45",
+              "amount": "10249.30"
+            },
+            {
+              "description": "Cooking oil 5L",
+              "quantity": "1",
+              "unit_price": "96.47",
+              "amount": "96.47"
+            },
+            {
+              "description": "Bandage roll",
+              "quantity": "27",
+              "unit_price": "103.16",
+              "amount": "2785.32"
+            },
+            {
+              "description": "Consulting hours",
+              "quantity": "5",
+              "unit_price": "309.68",
+              "amount": "1548.40"
+            }
+          ],
+          "template": "C",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 12
+    },
+    {
+      "file": "files/g060_digital.pdf",
+      "carrier": "digital_pdf",
+      "file_type": "pdf",
+      "noise": null,
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G060",
+          "invoice_number": "BL/25/360",
+          "invoice_date": "2025-11-20",
+          "supplier_name": null,
+          "customer_name": "Riverside Care Home",
+          "subtotal": "343459.97",
+          "tax": "51519.00",
+          "total": "394978.97",
+          "currency": "BDT",
+          "line_items": [
+            {
+              "description": "Water dispenser rental",
+              "quantity": "21",
+              "unit_price": "6652.46",
+              "amount": "139701.66"
+            },
+            {
+              "description": "Delivery charge",
+              "quantity": "32",
+              "unit_price": "5752.96",
+              "amount": "184094.72"
+            },
+            {
+              "description": "Network cable 5m",
+              "quantity": "3",
+              "unit_price": "6554.53",
+              "amount": "19663.59"
+            }
+          ],
+          "template": "A",
+          "planted": [
+            "missing_supplier_name"
+          ],
+          "duplicate_of": null,
+          "expected_issues": [
+            {
+              "code": "MISSING_FIELD",
+              "field": "supplier_name"
+            }
+          ]
+        }
+      ],
+      "upload_order": 13
+    },
+    {
+      "file": "files/multi_invoice.pdf",
+      "carrier": "multi_pdf",
+      "file_type": "pdf",
+      "noise": null,
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G001",
+          "invoice_number": "BL/25/301",
+          "invoice_date": "2025-02-22",
+          "supplier_name": "Atlas Medical Supplies",
+          "customer_name": "Crescent General Hospital",
+          "subtotal": "47661.66",
+          "tax": "7149.25",
+          "total": "54810.91",
+          "currency": "BDT",
+          "line_items": [
+            {
+              "description": "Cooking oil 5L",
+              "quantity": "18",
+              "unit_price": "2647.87",
+              "amount": "47661.66"
+            }
+          ],
+          "template": "B",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        },
+        {
+          "id": "G002",
+          "invoice_number": "BL/25/302",
+          "invoice_date": "2025-10-15",
+          "supplier_name": "Karnaphuli Packaging Ltd",
+          "customer_name": "Kingfisher Hotels Ltd",
+          "subtotal": "5694.54",
+          "tax": "0.00",
+          "total": "5694.54",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Printer paper A4 ream",
+              "quantity": "6",
+              "unit_price": "145.28",
+              "amount": "871.68"
+            },
+            {
+              "description": "Spare part kit type 1",
+              "quantity": "4",
+              "unit_price": "19.80",
+              "amount": "79.20"
+            },
+            {
+              "description": "Spare part kit type 2",
+              "quantity": "7",
+              "unit_price": "21.12",
+              "amount": "147.84"
+            },
+            {
+              "description": "Spare part kit type 3",
+              "quantity": "2",
+              "unit_price": "77.69",
+              "amount": "155.38"
+            },
+            {
+              "description": "Spare part kit type 4",
+              "quantity": "3",
+              "unit_price": "54.06",
+              "amount": "162.18"
+            },
+            {
+              "description": "Spare part kit type 5",
+              "quantity": "1",
+              "unit_price": "12.53",
+              "amount": "12.53"
+            },
+            {
+              "description": "Spare part kit type 6",
+              "quantity": "6",
+              "unit_price": "14.19",
+              "amount": "85.14"
+            },
+            {
+              "description": "Spare part kit type 7",
+              "quantity": "5",
+              "unit_price": "63.73",
+              "amount": "318.65"
+            },
+            {
+              "description": "Spare part kit type 8",
+              "quantity": "6",
+              "unit_price": "75.56",
+              "amount": "453.36"
+            },
+            {
+              "description": "Spare part kit type 9",
+              "quantity": "3",
+              "unit_price": "45.00",
+              "amount": "135.00"
+            },
+            {
+              "description": "Spare part kit type 10",
+              "quantity": "9",
+              "unit_price": "72.51",
+              "amount": "652.59"
+            },
+            {
+              "description": "Spare part kit type 11",
+              "quantity": "3",
+              "unit_price": "32.85",
+              "amount": "98.55"
+            },
+            {
+              "description": "Spare part kit type 12",
+              "quantity": "3",
+              "unit_price": "17.93",
+              "amount": "53.79"
+            },
+            {
+              "description": "Spare part kit type 13",
+              "quantity": "7",
+              "unit_price": "44.45",
+              "amount": "311.15"
+            },
+            {
+              "description": "Spare part kit type 14",
+              "quantity": "8",
+              "unit_price": "28.44",
+              "amount": "227.52"
+            },
+            {
+              "description": "Spare part kit type 15",
+              "quantity": "4",
+              "unit_price": "80.55",
+              "amount": "322.20"
+            },
+            {
+              "description": "Spare part kit type 16",
+              "quantity": "5",
+              "unit_price": "80.29",
+              "amount": "401.45"
+            },
+            {
+              "description": "Spare part kit type 17",
+              "quantity": "5",
+              "unit_price": "6.53",
+              "amount": "32.65"
+            },
+            {
+              "description": "Spare part kit type 18",
+              "quantity": "8",
+              "unit_price": "52.12",
+              "amount": "416.96"
+            },
+            {
+              "description": "Spare part kit type 19",
+              "quantity": "9",
+              "unit_price": "30.88",
+              "amount": "277.92"
+            },
+            {
+              "description": "Spare part kit type 20",
+              "quantity": "2",
+              "unit_price": "77.37",
+              "amount": "154.74"
+            },
+            {
+              "description": "Spare part kit type 21",
+              "quantity": "6",
+              "unit_price": "54.01",
+              "amount": "324.06"
+            }
+          ],
+          "template": "C",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        },
+        {
+          "id": "G003",
+          "invoice_number": "INV-2026-1003",
+          "invoice_date": "2026-01-23",
+          "supplier_name": "Copperfield Hardware Co",
+          "customer_name": "Brightpath School",
+          "subtotal": "10165.46",
+          "tax": "508.27",
+          "total": "10673.73",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Cardboard boxes large",
+              "quantity": "22",
+              "unit_price": "184.10",
+              "amount": "4050.20"
+            },
+            {
+              "description": "Printer paper A4 ream",
+              "quantity": "10",
+              "unit_price": "143.10",
+              "amount": "1431.00"
+            },
+            {
+              "description": "Wireless mouse",
+              "quantity": "22",
+              "unit_price": "68.98",
+              "amount": "1517.56"
+            },
+            {
+              "description": "Rice 25kg bag",
+              "quantity": "6",
+              "unit_price": "250.98",
+              "amount": "1505.88"
+            },
+            {
+              "description": "Office chair",
+              "quantity": "7",
+              "unit_price": "237.26",
+              "amount": "1660.82"
+            }
+          ],
+          "template": "A",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        },
+        {
+          "id": "G004",
+          "invoice_number": "BL/25/304",
+          "invoice_date": "2025-04-30",
+          "supplier_name": "Rivergate Industrial Supply",
+          "customer_name": "Kingfisher Hotels Ltd",
+          "subtotal": "358038.63",
+          "tax": "26852.90",
+          "total": "384891.53",
+          "currency": "BDT",
+          "line_items": [
+            {
+              "description": "Nitrile gloves box",
+              "quantity": "40",
+              "unit_price": "3872.01",
+              "amount": "154880.40"
+            },
+            {
+              "description": "Delivery charge",
+              "quantity": "37",
+              "unit_price": "2096.29",
+              "amount": "77562.73"
+            },
+            {
+              "description": "Packing tape roll",
+              "quantity": "5",
+              "unit_price": "560.50",
+              "amount": "2802.50"
+            },
+            {
+              "description": "Label printer rolls",
+              "quantity": "15",
+              "unit_price": "8186.20",
+              "amount": "122793.00"
+            }
+          ],
+          "template": "B",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        },
+        {
+          "id": "G005",
+          "invoice_number": "TI265035",
+          "invoice_date": "2026-01-29",
+          "supplier_name": "Karnaphuli Packaging Ltd",
+          "customer_name": "Harbor Health Clinic",
+          "subtotal": "27982.79",
+          "tax": "2238.62",
+          "total": "30221.41",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Software licence annual",
+              "quantity": "5",
+              "unit_price": "401.20",
+              "amount": "2006.00"
+            },
+            {
+              "description": "Wireless mouse",
+              "quantity": "11",
+              "unit_price": "352.05",
+              "amount": "3872.55"
+            },
+            {
+              "description": "Cooking oil 5L",
+              "quantity": "16",
+              "unit_price": "109.08",
+              "amount": "1745.28"
+            },
+            {
+              "description": "Water dispenser rental",
+              "quantity": "30",
+              "unit_price": "250.67",
+              "amount": "7520.10"
+            },
+            {
+              "description": "Toner cartridge black",
+              "quantity": "18",
+              "unit_price": "421.43",
+              "amount": "7585.74"
+            },
+            {
+              "description": "Cardboard boxes large",
+              "quantity": "36",
+              "unit_price": "145.92",
+              "amount": "5253.12"
+            }
+          ],
+          "template": "C",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        },
+        {
+          "id": "G006",
+          "invoice_number": "TI255042",
+          "invoice_date": "2025-05-07",
+          "supplier_name": "Copperfield Hardware Co",
+          "customer_name": "Riverside Care Home",
+          "subtotal": "14198.00",
+          "tax": "709.90",
+          "total": "14907.90",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Nitrile gloves box",
+              "quantity": "21",
+              "unit_price": "141.34",
+              "amount": "2968.14"
+            },
+            {
+              "description": "Toner cartridge black",
+              "quantity": "32",
+              "unit_price": "261.28",
+              "amount": "8360.96"
+            },
+            {
+              "description": "Consulting hours",
+              "quantity": "30",
+              "unit_price": "95.63",
+              "amount": "2868.90"
+            }
+          ],
+          "template": "A",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 14
+    },
+    {
+      "file": "files/g007_scanned_pdf_clean.pdf",
+      "carrier": "scanned_pdf",
+      "file_type": "pdf",
+      "noise": "clean",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G007",
+          "invoice_number": "BL/25/307",
+          "invoice_date": "2025-07-17",
+          "supplier_name": "Lumen Print Studio",
+          "customer_name": "Brightpath School",
+          "subtotal": "6397.32",
+          "tax": "1279.46",
+          "total": "7676.78",
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Consulting hours",
+              "quantity": "9",
+              "unit_price": "335.92",
+              "amount": "3063.28"
+            },
+            {
+              "description": "Network cable 5m",
+              "quantity": "32",
+              "unit_price": "61.57",
+              "amount": "1970.24"
+            },
+            {
+              "description": "Software licence annual",
+              "quantity": "4",
+              "unit_price": "73.85",
+              "amount": "295.40"
+            },
+            {
+              "description": "Hand sanitizer 500ml",
+              "quantity": "10",
+              "unit_price": "106.84",
+              "amount": "1068.40"
+            }
+          ],
+          "template": "B",
+          "planted": [
+            "line_item_mismatch"
+          ],
+          "duplicate_of": null,
+          "expected_issues": [
+            {
+              "code": "LINE_ITEM_MISMATCH",
+              "field": "line_items[0].amount"
+            }
+          ]
+        }
+      ],
+      "upload_order": 15
+    },
+    {
+      "file": "files/g008_scanned_pdf_low.pdf",
+      "carrier": "scanned_pdf",
+      "file_type": "pdf",
+      "noise": "low",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G008",
+          "invoice_number": "BL/25/308",
+          "invoice_date": "2025-09-17",
+          "supplier_name": "Rivergate Industrial Supply",
+          "customer_name": "Riverside Care Home",
+          "subtotal": "18168.22",
+          "tax": "1453.46",
+          "total": "19621.68",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Printer paper A4 ream",
+              "quantity": "18",
+              "unit_price": "422.06",
+              "amount": "7597.08"
+            },
+            {
+              "description": "Water dispenser rental",
+              "quantity": "22",
+              "unit_price": "75.10",
+              "amount": "1652.20"
+            },
+            {
+              "description": "Cooking oil 5L",
+              "quantity": "19",
+              "unit_price": "286.92",
+              "amount": "5451.48"
+            },
+            {
+              "description": "Surgical masks pack",
+              "quantity": "11",
+              "unit_price": "299.35",
+              "amount": "3292.85"
+            },
+            {
+              "description": "Delivery charge",
+              "quantity": "1",
+              "unit_price": "174.61",
+              "amount": "174.61"
+            }
+          ],
+          "template": "C",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 16
+    },
+    {
+      "file": "files/g009_scanned_pdf_medium.pdf",
+      "carrier": "scanned_pdf",
+      "file_type": "pdf",
+      "noise": "medium",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G009",
+          "invoice_number": "BL/25/309",
+          "invoice_date": "2025-10-18",
+          "supplier_name": null,
+          "customer_name": "Crescent General Hospital",
+          "subtotal": "14013.11",
+          "tax": "2662.49",
+          "total": "16675.60",
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Toner cartridge black",
+              "quantity": "34",
+              "unit_price": "2.37",
+              "amount": "80.58"
+            },
+            {
+              "description": "USB keyboard",
+              "quantity": "39",
+              "unit_price": "214.43",
+              "amount": "8362.77"
+            },
+            {
+              "description": "Software licence annual",
+              "quantity": "32",
+              "unit_price": "14.76",
+              "amount": "472.32"
+            },
+            {
+              "description": "Wireless mouse",
+              "quantity": "8",
+              "unit_price": "239.88",
+              "amount": "1919.04"
+            },
+            {
+              "description": "Delivery charge",
+              "quantity": "20",
+              "unit_price": "158.92",
+              "amount": "3178.40"
+            }
+          ],
+          "template": "A",
+          "planted": [
+            "missing_supplier_name"
+          ],
+          "duplicate_of": null,
+          "expected_issues": [
+            {
+              "code": "MISSING_FIELD",
+              "field": "supplier_name"
+            }
+          ]
+        }
+      ],
+      "upload_order": 17
+    },
+    {
+      "file": "files/g010_scanned_pdf_high.pdf",
+      "carrier": "scanned_pdf",
+      "file_type": "pdf",
+      "noise": "high",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G010",
+          "invoice_number": "BL/26/310",
+          "invoice_date": "2026-10-09",
+          "supplier_name": "Bluepeak Software LLC",
+          "customer_name": "Riverside Care Home",
+          "subtotal": "775.26",
+          "tax": "62.02",
+          "total": "837.28",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Delivery charge",
+              "quantity": "9",
+              "unit_price": "86.14",
+              "amount": "775.26"
+            }
+          ],
+          "template": "B",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 18
+    },
+    {
+      "file": "files/g011_scanned_pdf_clean.pdf",
+      "carrier": "scanned_pdf",
+      "file_type": "pdf",
+      "noise": "clean",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G011",
+          "invoice_number": "BL/25/311",
+          "invoice_date": "2025-02-02",
+          "supplier_name": "Alpenhof Maschinenbau GmbH",
+          "customer_name": "Harbor Health Clinic",
+          "subtotal": "21348.57",
+          "tax": "4056.23",
+          "total": "25404.80",
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Toner cartridge black",
+              "quantity": "13",
+              "unit_price": "206.28",
+              "amount": "2681.64"
+            },
+            {
+              "description": "Delivery charge",
+              "quantity": "26",
+              "unit_price": "246.72",
+              "amount": "6414.72"
+            },
+            {
+              "description": "Cooking oil 5L",
+              "quantity": "29",
+              "unit_price": "341.19",
+              "amount": "9894.51"
+            },
+            {
+              "description": "Rice 25kg bag",
+              "quantity": "29",
+              "unit_price": "81.30",
+              "amount": "2357.70"
+            }
+          ],
+          "template": "C",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 19
+    },
+    {
+      "file": "files/g012_scanned_pdf_low.pdf",
+      "carrier": "scanned_pdf",
+      "file_type": "pdf",
+      "noise": "low",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G012",
+          "invoice_number": "BL/25/312",
+          "invoice_date": "2025-06-19",
+          "supplier_name": "Rivergate Industrial Supply",
+          "customer_name": "Silverline Pharmacy",
+          "subtotal": "656.64",
+          "tax": "124.76",
+          "total": "781.40",
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Consulting hours",
+              "quantity": "1",
+              "unit_price": "48.52",
+              "amount": "48.52"
+            },
+            {
+              "description": "Hand sanitizer 500ml",
+              "quantity": "4",
+              "unit_price": "152.03",
+              "amount": "608.12"
+            }
+          ],
+          "template": "A",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 20
+    },
+    {
+      "file": "files/g013_scanned_pdf_medium.pdf",
+      "carrier": "scanned_pdf",
+      "file_type": "pdf",
+      "noise": "medium",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G013",
+          "invoice_number": "TI265091",
+          "invoice_date": "2026-07-01",
+          "supplier_name": "Lumen Print Studio",
+          "customer_name": "Kingfisher Hotels Ltd",
+          "subtotal": "28206.09",
+          "tax": "5359.16",
+          "total": "33565.25",
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Toner cartridge black",
+              "quantity": "37",
+              "unit_price": "379.62",
+              "amount": "14045.94"
+            },
+            {
+              "description": "Delivery charge",
+              "quantity": "31",
+              "unit_price": "161.25",
+              "amount": "4998.75"
+            },
+            {
+              "description": "USB keyboard",
+              "quantity": "31",
+              "unit_price": "268.77",
+              "amount": "8331.87"
+            },
+            {
+              "description": "Cooking oil 5L",
+              "quantity": "13",
+              "unit_price": "63.81",
+              "amount": "829.53"
+            }
+          ],
+          "template": "B",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 21
+    },
+    {
+      "file": "files/g014_scanned_pdf_high.pdf",
+      "carrier": "scanned_pdf",
+      "file_type": "pdf",
+      "noise": "high",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G014",
+          "invoice_number": "TI265098",
+          "invoice_date": "2026-02-25",
+          "supplier_name": "Karnaphuli Packaging Ltd",
+          "customer_name": "Silverline Pharmacy",
+          "subtotal": "292.04",
+          "tax": "58.41",
+          "total": "350.45",
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Water dispenser rental",
+              "quantity": "7",
+              "unit_price": "41.72",
+              "amount": "292.04"
+            }
+          ],
+          "template": "C",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 22
+    },
+    {
+      "file": "files/g015_jpg_clean.jpg",
+      "carrier": "jpg",
+      "file_type": "jpeg",
+      "noise": "clean",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G015",
+          "invoice_number": "INV-2025-1015",
+          "invoice_date": "2025-05-02",
+          "supplier_name": "Bluepeak Software LLC",
+          "customer_name": "Kingfisher Hotels Ltd",
+          "subtotal": "10240.19",
+          "tax": "1945.64",
+          "total": "12185.83",
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "USB keyboard",
+              "quantity": "30",
+              "unit_price": "165.71",
+              "amount": "4971.30"
+            },
+            {
+              "description": "Office chair",
+              "quantity": "5",
+              "unit_price": "292.41",
+              "amount": "1462.05"
+            },
+            {
+              "description": "Wireless mouse",
+              "quantity": "36",
+              "unit_price": "66.16",
+              "amount": "2381.76"
+            },
+            {
+              "description": "Cardboard boxes large",
+              "quantity": "4",
+              "unit_price": "356.27",
+              "amount": "1425.08"
+            }
+          ],
+          "template": "A",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 23
+    },
+    {
+      "file": "files/g016_jpg_low.jpg",
+      "carrier": "jpg",
+      "file_type": "jpeg",
+      "noise": "low",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G016",
+          "invoice_number": "TI265112",
+          "invoice_date": "2027-06-18",
+          "supplier_name": "Lumen Print Studio",
+          "customer_name": "Brightpath School",
+          "subtotal": "3011.82",
+          "tax": "150.59",
+          "total": "3162.41",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Network cable 5m",
+              "quantity": "11",
+              "unit_price": "250.36",
+              "amount": "2753.96"
+            },
+            {
+              "description": "Ballpoint pens box",
+              "quantity": "1",
+              "unit_price": "257.86",
+              "amount": "257.86"
+            }
+          ],
+          "template": "B",
+          "planted": [
+            "future_date"
+          ],
+          "duplicate_of": null,
+          "expected_issues": [
+            {
+              "code": "INVALID_DATE",
+              "field": "invoice_date"
+            }
+          ]
+        }
+      ],
+      "upload_order": 24
+    },
+    {
+      "file": "files/g017_jpg_medium.jpg",
+      "carrier": "jpg",
+      "file_type": "jpeg",
+      "noise": "medium",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G017",
+          "invoice_number": "INV-2025-1017",
+          "invoice_date": "2025-01-30",
+          "supplier_name": "Greenleaf Logistics",
+          "customer_name": "Crescent General Hospital",
+          "subtotal": "64261.28",
+          "tax": "4819.60",
+          "total": "69080.88",
+          "currency": "BDT",
+          "line_items": [
+            {
+              "description": "Toner cartridge black",
+              "quantity": "35",
+              "unit_price": "719.18",
+              "amount": "25171.30"
+            },
+            {
+              "description": "Ballpoint pens box",
+              "quantity": "21",
+              "unit_price": "679.42",
+              "amount": "14267.82"
+            },
+            {
+              "description": "Consulting hours",
+              "quantity": "4",
+              "unit_price": "6205.54",
+              "amount": "24822.16"
+            }
+          ],
+          "template": "C",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 25
+    },
+    {
+      "file": "files/g018_jpg_high.jpg",
+      "carrier": "jpg",
+      "file_type": "jpeg",
+      "noise": "high",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G018",
+          "invoice_number": "INV-2026-1018",
+          "invoice_date": "2026-04-15",
+          "supplier_name": "Atlas Medical Supplies",
+          "customer_name": "Summit Diagnostics",
+          "subtotal": "613254.91",
+          "tax": "45994.12",
+          "total": null,
+          "currency": "BDT",
+          "line_items": [
+            {
+              "description": "Nitrile gloves box",
+              "quantity": "37",
+              "unit_price": "2661.75",
+              "amount": "98484.75"
+            },
+            {
+              "description": "Water dispenser rental",
+              "quantity": "38",
+              "unit_price": "6313.98",
+              "amount": "239931.24"
+            },
+            {
+              "description": "Hand sanitizer 500ml",
+              "quantity": "3",
+              "unit_price": "6574.68",
+              "amount": "19724.04"
+            },
+            {
+              "description": "Network cable 5m",
+              "quantity": "6",
+              "unit_price": "4475.89",
+              "amount": "26855.34"
+            },
+            {
+              "description": "Surgical masks pack",
+              "quantity": "38",
+              "unit_price": "6006.83",
+              "amount": "228259.54"
+            }
+          ],
+          "template": "A",
+          "planted": [
+            "missing_total"
+          ],
+          "duplicate_of": null,
+          "expected_issues": [
+            {
+              "code": "MISSING_FIELD",
+              "field": "total"
+            }
+          ]
+        }
+      ],
+      "upload_order": 26
+    },
+    {
+      "file": "files/g019_jpg_clean.jpg",
+      "carrier": "jpg",
+      "file_type": "jpeg",
+      "noise": "clean",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G019",
+          "invoice_number": "INV-2025-1019",
+          "invoice_date": "2025-09-17",
+          "supplier_name": "Sundarban Fresh Foods Ltd",
+          "customer_name": "Nimbus Retail Ltd",
+          "subtotal": "21087.14",
+          "tax": "0.00",
+          "total": "21087.14",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "USB keyboard",
+              "quantity": "30",
+              "unit_price": "209.20",
+              "amount": "6276.00"
+            },
+            {
+              "description": "Water dispenser rental",
+              "quantity": "5",
+              "unit_price": "8.10",
+              "amount": "40.50"
+            },
+            {
+              "description": "Label printer rolls",
+              "quantity": "30",
+              "unit_price": "409.08",
+              "amount": "12272.40"
+            },
+            {
+              "description": "Packing tape roll",
+              "quantity": "37",
+              "unit_price": "67.52",
+              "amount": "2498.24"
+            }
+          ],
+          "template": "B",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 27
+    },
+    {
+      "file": "files/g020_jpg_low.jpg",
+      "carrier": "jpg",
+      "file_type": "jpeg",
+      "noise": "low",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G020",
+          "invoice_number": "TI255140",
+          "invoice_date": "2025-12-08",
+          "supplier_name": "Greenleaf Logistics",
+          "customer_name": "Riverside Care Home",
+          "subtotal": "312421.84",
+          "tax": "23431.64",
+          "total": "335853.48",
+          "currency": "BDT",
+          "line_items": [
+            {
+              "description": "Software licence annual",
+              "quantity": "11",
+              "unit_price": "4674.69",
+              "amount": "51421.59"
+            },
+            {
+              "description": "Packing tape roll",
+              "quantity": "35",
+              "unit_price": "7457.15",
+              "amount": "261000.25"
+            }
+          ],
+          "template": "C",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 28
+    },
+    {
+      "file": "files/g021_png_medium.png",
+      "carrier": "png",
+      "file_type": "png",
+      "noise": "medium",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G021",
+          "invoice_number": "BL/26/321",
+          "invoice_date": "2026-11-06",
+          "supplier_name": "Karnaphuli Packaging Ltd",
+          "customer_name": "Summit Diagnostics",
+          "subtotal": "116612.88",
+          "tax": "8745.97",
+          "total": "125358.85",
+          "currency": "BDT",
+          "line_items": [
+            {
+              "description": "Cardboard boxes large",
+              "quantity": "7",
+              "unit_price": "7864.80",
+              "amount": "55053.60"
+            },
+            {
+              "description": "Surgical masks pack",
+              "quantity": "36",
+              "unit_price": "1709.98",
+              "amount": "61559.28"
+            }
+          ],
+          "template": "A",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 29
+    },
+    {
+      "file": "files/g022_png_high.png",
+      "carrier": "png",
+      "file_type": "png",
+      "noise": "high",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G022",
+          "invoice_number": "INV-2025-1022",
+          "invoice_date": "2025-02-08",
+          "supplier_name": "Copperfield Hardware Co",
+          "customer_name": "Nimbus Retail Ltd",
+          "subtotal": "29801.29",
+          "tax": "5662.25",
+          "total": "35463.54",
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Cardboard boxes large",
+              "quantity": "28",
+              "unit_price": "183.32",
+              "amount": "5132.96"
+            },
+            {
+              "description": "Bandage roll",
+              "quantity": "3",
+              "unit_price": "4.32",
+              "amount": "12.96"
+            },
+            {
+              "description": "Thermometer digital",
+              "quantity": "22",
+              "unit_price": "87.73",
+              "amount": "1930.06"
+            },
+            {
+              "description": "Cooking oil 5L",
+              "quantity": "17",
+              "unit_price": "107.89",
+              "amount": "1834.13"
+            },
+            {
+              "description": "Ballpoint pens box",
+              "quantity": "29",
+              "unit_price": "363.54",
+              "amount": "10542.66"
+            },
+            {
+              "description": "Nitrile gloves box",
+              "quantity": "28",
+              "unit_price": "369.59",
+              "amount": "10348.52"
+            }
+          ],
+          "template": "B",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 30
+    },
+    {
+      "file": "files/g023_png_clean.png",
+      "carrier": "png",
+      "file_type": "png",
+      "noise": "clean",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G023",
+          "invoice_number": "BL/26/323",
+          "invoice_date": "2026-04-18",
+          "supplier_name": "Atlas Medical Supplies",
+          "customer_name": "Silverline Pharmacy",
+          "subtotal": "251865.60",
+          "tax": "37779.84",
+          "total": "289640.94",
+          "currency": "BDT",
+          "line_items": [
+            {
+              "description": "Consulting hours",
+              "quantity": "28",
+              "unit_price": "1416.36",
+              "amount": "39658.08"
+            },
+            {
+              "description": "Delivery charge",
+              "quantity": "3",
+              "unit_price": "3312.32",
+              "amount": "9936.96"
+            },
+            {
+              "description": "USB keyboard",
+              "quantity": "24",
+              "unit_price": "8427.94",
+              "amount": "202270.56"
+            }
+          ],
+          "template": "C",
+          "planted": [
+            "total_mismatch"
+          ],
+          "duplicate_of": null,
+          "expected_issues": [
+            {
+              "code": "TOTAL_MISMATCH",
+              "field": "total"
+            }
+          ]
+        }
+      ],
+      "upload_order": 31
+    },
+    {
+      "file": "files/g024_png_low.png",
+      "carrier": "png",
+      "file_type": "png",
+      "noise": "low",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G024",
+          "invoice_number": "BL/25/324",
+          "invoice_date": "2025-06-20",
+          "supplier_name": "Lumen Print Studio",
+          "customer_name": "Silverline Pharmacy",
+          "subtotal": "171603.96",
+          "tax": "25740.59",
+          "total": "197344.55",
+          "currency": "BDT",
+          "line_items": [
+            {
+              "description": "Delivery charge",
+              "quantity": "10",
+              "unit_price": "2562.37",
+              "amount": "25623.70"
+            },
+            {
+              "description": "Office chair",
+              "quantity": "11",
+              "unit_price": "8467.42",
+              "amount": "93141.62"
+            },
+            {
+              "description": "Laptop stand",
+              "quantity": "12",
+              "unit_price": "4403.22",
+              "amount": "52838.64"
+            }
+          ],
+          "template": "A",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 32
+    },
+    {
+      "file": "files/g025_png_medium.png",
+      "carrier": "png",
+      "file_type": "png",
+      "noise": "medium",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G025",
+          "invoice_number": "TI265175",
+          "invoice_date": "2026-06-29",
+          "supplier_name": "Atlas Medical Supplies",
+          "customer_name": "Kingfisher Hotels Ltd",
+          "subtotal": "457763.03",
+          "tax": "68664.45",
+          "total": "526427.48",
+          "currency": "BDT",
+          "line_items": [
+            {
+              "description": "Surgical masks pack",
+              "quantity": "30",
+              "unit_price": "3746.43",
+              "amount": "112432.90"
+            },
+            {
+              "description": "Network cable 5m",
+              "quantity": "20",
+              "unit_price": "8683.94",
+              "amount": "173678.80"
+            },
+            {
+              "description": "Ballpoint pens box",
+              "quantity": "15",
+              "unit_price": "2417.52",
+              "amount": "36262.80"
+            },
+            {
+              "description": "Thermometer digital",
+              "quantity": "2",
+              "unit_price": "7000.94",
+              "amount": "14001.88"
+            },
+            {
+              "description": "Hand sanitizer 500ml",
+              "quantity": "13",
+              "unit_price": "4258.21",
+              "amount": "55356.73"
+            },
+            {
+              "description": "Toner cartridge black",
+              "quantity": "22",
+              "unit_price": "3001.36",
+              "amount": "66029.92"
+            }
+          ],
+          "template": "B",
+          "planted": [
+            "line_item_mismatch"
+          ],
+          "duplicate_of": null,
+          "expected_issues": [
+            {
+              "code": "LINE_ITEM_MISMATCH",
+              "field": "line_items[0].amount"
+            }
+          ]
+        }
+      ],
+      "upload_order": 33
+    },
+    {
+      "file": "files/g026_png_high.png",
+      "carrier": "png",
+      "file_type": "png",
+      "noise": "high",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G026",
+          "invoice_number": "BL/26/326",
+          "invoice_date": "2026-06-10",
+          "supplier_name": "Lumen Print Studio",
+          "customer_name": "Crescent General Hospital",
+          "subtotal": "7800.79",
+          "tax": "1560.16",
+          "total": "9371.45",
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Printer paper A4 ream",
+              "quantity": "12",
+              "unit_price": "382.49",
+              "amount": "4589.88"
+            },
+            {
+              "description": "Surgical masks pack",
+              "quantity": "17",
+              "unit_price": "27.07",
+              "amount": "460.19"
+            },
+            {
+              "description": "Cardboard boxes large",
+              "quantity": "7",
+              "unit_price": "392.96",
+              "amount": "2750.72"
+            }
+          ],
+          "template": "C",
+          "planted": [
+            "total_mismatch"
+          ],
+          "duplicate_of": null,
+          "expected_issues": [
+            {
+              "code": "TOTAL_MISMATCH",
+              "field": "total"
+            }
+          ]
+        }
+      ],
+      "upload_order": 34
+    },
+    {
+      "file": "files/g027_g028_tiff_clean.tiff",
+      "carrier": "tiff",
+      "file_type": "tiff",
+      "noise": "clean",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G027",
+          "invoice_number": "TI265189",
+          "invoice_date": "2026-08-09",
+          "supplier_name": "Rivergate Industrial Supply",
+          "customer_name": "Summit Diagnostics",
+          "subtotal": "12172.38",
+          "tax": "2312.75",
+          "total": "14485.13",
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Cardboard boxes large",
+              "quantity": "28",
+              "unit_price": "3.10",
+              "amount": "86.80"
+            },
+            {
+              "description": "Ballpoint pens box",
+              "quantity": "34",
+              "unit_price": "354.87",
+              "amount": "12065.58"
+            }
+          ],
+          "template": "A",
+          "planted": [
+            "subtotal_mismatch"
+          ],
+          "duplicate_of": null,
+          "expected_issues": [
+            {
+              "code": "SUBTOTAL_MISMATCH",
+              "field": "subtotal"
+            }
+          ]
+        },
+        {
+          "id": "G028",
+          "invoice_number": "BL/25/328",
+          "invoice_date": "2025-06-05",
+          "supplier_name": "Sundarban Fresh Foods Ltd",
+          "customer_name": "Silverline Pharmacy",
+          "subtotal": "35155.61",
+          "tax": "1757.78",
+          "total": "36913.39",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Surgical masks pack",
+              "quantity": "26",
+              "unit_price": "195.76",
+              "amount": "5089.76"
+            },
+            {
+              "description": "Packing tape roll",
+              "quantity": "36",
+              "unit_price": "85.41",
+              "amount": "3074.76"
+            },
+            {
+              "description": "Bandage roll",
+              "quantity": "13",
+              "unit_price": "277.54",
+              "amount": "3608.02"
+            },
+            {
+              "description": "Rice 25kg bag",
+              "quantity": "25",
+              "unit_price": "445.88",
+              "amount": "11147.00"
+            },
+            {
+              "description": "Office chair",
+              "quantity": "12",
+              "unit_price": "405.38",
+              "amount": "4864.56"
+            },
+            {
+              "description": "Cleaning service hours",
+              "quantity": "37",
+              "unit_price": "199.23",
+              "amount": "7371.51"
+            }
+          ],
+          "template": "B",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 35
+    },
+    {
+      "file": "files/g029_tiff_low.tiff",
+      "carrier": "tiff",
+      "file_type": "tiff",
+      "noise": "low",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G029",
+          "invoice_number": null,
+          "invoice_date": "2025-04-12",
+          "supplier_name": "Bluepeak Software LLC",
+          "customer_name": "Harbor Health Clinic",
+          "subtotal": "27190.69",
+          "tax": "5438.14",
+          "total": "32628.83",
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Label printer rolls",
+              "quantity": "33",
+              "unit_price": "312.10",
+              "amount": "10299.30"
+            },
+            {
+              "description": "Cleaning service hours",
+              "quantity": "11",
+              "unit_price": "57.57",
+              "amount": "633.27"
+            },
+            {
+              "description": "Steel shelving unit",
+              "quantity": "19",
+              "unit_price": "339.80",
+              "amount": "6456.20"
+            },
+            {
+              "description": "Water dispenser rental",
+              "quantity": "40",
+              "unit_price": "221.66",
+              "amount": "8866.40"
+            },
+            {
+              "description": "Toner cartridge black",
+              "quantity": "6",
+              "unit_price": "155.92",
+              "amount": "935.52"
+            }
+          ],
+          "template": "C",
+          "planted": [
+            "missing_invoice_number"
+          ],
+          "duplicate_of": null,
+          "expected_issues": [
+            {
+              "code": "MISSING_FIELD",
+              "field": "invoice_number"
+            }
+          ]
+        }
+      ],
+      "upload_order": 36
+    },
+    {
+      "file": "files/g030_tiff_medium.tiff",
+      "carrier": "tiff",
+      "file_type": "tiff",
+      "noise": "medium",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G030",
+          "invoice_number": "INV-2025-1030",
+          "invoice_date": "2025-08-06",
+          "supplier_name": "Karnaphuli Packaging Ltd",
+          "customer_name": "Nimbus Retail Ltd",
+          "subtotal": "348183.56",
+          "tax": "52227.53",
+          "total": "400411.09",
+          "currency": "BDT",
+          "line_items": [
+            {
+              "description": "Laptop stand",
+              "quantity": "37",
+              "unit_price": "2118.80",
+              "amount": "78395.60"
+            },
+            {
+              "description": "Nitrile gloves box",
+              "quantity": "25",
+              "unit_price": "5263.92",
+              "amount": "131598.00"
+            },
+            {
+              "description": "Steel shelving unit",
+              "quantity": "26",
+              "unit_price": "2638.36",
+              "amount": "68597.36"
+            },
+            {
+              "description": "Office chair",
+              "quantity": "10",
+              "unit_price": "6959.26",
+              "amount": "69592.60"
+            }
+          ],
+          "template": "A",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 37
+    },
+    {
+      "file": "files/g031_tiff_high.tiff",
+      "carrier": "tiff",
+      "file_type": "tiff",
+      "noise": "high",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G031",
+          "invoice_number": "BL/26/331",
+          "invoice_date": "2026-03-23",
+          "supplier_name": "Copperfield Hardware Co",
+          "customer_name": "Brightpath School",
+          "subtotal": "33486.92",
+          "tax": "6697.38",
+          "total": "40184.30",
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Ballpoint pens box",
+              "quantity": "30",
+              "unit_price": "89.38",
+              "amount": "2681.40"
+            },
+            {
+              "description": "Delivery charge",
+              "quantity": "30",
+              "unit_price": "350.08",
+              "amount": "10502.40"
+            },
+            {
+              "description": "Hand sanitizer 500ml",
+              "quantity": "36",
+              "unit_price": "392.23",
+              "amount": "14120.28"
+            },
+            {
+              "description": "Surgical masks pack",
+              "quantity": "21",
+              "unit_price": "292.04",
+              "amount": "6132.84"
+            }
+          ],
+          "template": "B",
+          "planted": [
+            "subtotal_mismatch"
+          ],
+          "duplicate_of": null,
+          "expected_issues": [
+            {
+              "code": "SUBTOTAL_MISMATCH",
+              "field": "subtotal"
+            }
+          ]
+        }
+      ],
+      "upload_order": 38
+    },
+    {
+      "file": "files/g032_tiff_clean.tiff",
+      "carrier": "tiff",
+      "file_type": "tiff",
+      "noise": "clean",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G032",
+          "invoice_number": "TI255224",
+          "invoice_date": "2025-05-27",
+          "supplier_name": "Karnaphuli Packaging Ltd",
+          "customer_name": "Riverside Care Home",
+          "subtotal": "13777.08",
+          "tax": "688.85",
+          "total": "14465.93",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Label printer rolls",
+              "quantity": "34",
+              "unit_price": "319.58",
+              "amount": "10865.72"
+            },
+            {
+              "description": "Cardboard boxes large",
+              "quantity": "16",
+              "unit_price": "181.96",
+              "amount": "2911.36"
+            }
+          ],
+          "template": "C",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 39
+    },
+    {
+      "file": "files/invoices_register.xlsx",
+      "carrier": "xlsx",
+      "file_type": "xlsx",
+      "noise": null,
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G034",
+          "invoice_number": "BL/26/334",
+          "invoice_date": "2026-01-15",
+          "supplier_name": "Lumen Print Studio",
+          "customer_name": "Summit Diagnostics",
+          "subtotal": "31026.79",
+          "tax": "1551.34",
+          "total": "32578.13",
+          "currency": "USD",
+          "line_items": [],
+          "template": "B",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        },
+        {
+          "id": "G036",
+          "invoice_number": "TI255252",
+          "invoice_date": "2025-10-04",
+          "supplier_name": "Meghna Office Supplies Ltd",
+          "customer_name": "Summit Diagnostics",
+          "subtotal": "11465.37",
+          "tax": "573.27",
+          "total": "12038.64",
+          "currency": "USD",
+          "line_items": [],
+          "template": "A",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        },
+        {
+          "id": "G038",
+          "invoice_number": "INV-2025-1038",
+          "invoice_date": "2025-06-09",
+          "supplier_name": "Rivergate Industrial Supply",
+          "customer_name": "Harbor Health Clinic",
+          "subtotal": "656094.01",
+          "tax": "98414.10",
+          "total": "754508.11",
+          "currency": "BDT",
+          "line_items": [],
+          "template": "C",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        },
+        {
+          "id": "G040",
+          "invoice_number": "TI255280",
+          "invoice_date": "2025-08-26",
+          "supplier_name": "Jamuna Paper House",
+          "customer_name": "Kingfisher Hotels Ltd",
+          "subtotal": "38374.16",
+          "tax": "1918.71",
+          "total": "40292.87",
+          "currency": "USD",
+          "line_items": [],
+          "template": "B",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        },
+        {
+          "id": "G033",
+          "invoice_number": "TI265231",
+          "invoice_date": "2026-07-19",
+          "supplier_name": "Jamuna Paper House",
+          "customer_name": "Harbor Health Clinic",
+          "subtotal": "20612.68",
+          "tax": "0.00",
+          "total": "20612.68",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Nitrile gloves box",
+              "quantity": "10",
+              "unit_price": "142.21",
+              "amount": "1422.10"
+            },
+            {
+              "description": "USB keyboard",
+              "quantity": "5",
+              "unit_price": "273.88",
+              "amount": "1369.40"
+            },
+            {
+              "description": "Hand sanitizer 500ml",
+              "quantity": "27",
+              "unit_price": "218.84",
+              "amount": "5908.68"
+            },
+            {
+              "description": "Network cable 5m",
+              "quantity": "35",
+              "unit_price": "307.34",
+              "amount": "10756.90"
+            },
+            {
+              "description": "Rice 25kg bag",
+              "quantity": "27",
+              "unit_price": "42.80",
+              "amount": "1155.60"
+            }
+          ],
+          "template": "A",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        },
+        {
+          "id": "G035",
+          "invoice_number": "BL/25/335",
+          "invoice_date": "2025-08-25",
+          "supplier_name": "Bluepeak Software LLC",
+          "customer_name": "Harbor Health Clinic",
+          "subtotal": "28847.12",
+          "tax": "5769.42",
+          "total": "34616.54",
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Cooking oil 5L",
+              "quantity": "40",
+              "unit_price": "352.04",
+              "amount": "14081.60"
+            },
+            {
+              "description": "Wireless mouse",
+              "quantity": "2",
+              "unit_price": "260.22",
+              "amount": "520.44"
+            },
+            {
+              "description": "Steel shelving unit",
+              "quantity": "38",
+              "unit_price": "371.87",
+              "amount": "14131.06"
+            },
+            {
+              "description": "USB keyboard",
+              "quantity": "2",
+              "unit_price": "57.01",
+              "amount": "114.02"
+            }
+          ],
+          "template": "C",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        },
+        {
+          "id": "G037",
+          "invoice_number": "INV-2025-1037",
+          "invoice_date": "2025-01-11",
+          "supplier_name": "Jamuna Paper House",
+          "customer_name": "Nimbus Retail Ltd",
+          "subtotal": "66.99",
+          "tax": "12.73",
+          "total": "79.72",
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Label printer rolls",
+              "quantity": "3",
+              "unit_price": "22.33",
+              "amount": "66.99"
+            }
+          ],
+          "template": "B",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        },
+        {
+          "id": "G039",
+          "invoice_number": "TI255273",
+          "invoice_date": "2025-08-04",
+          "supplier_name": "Orbitron Electronics Inc",
+          "customer_name": "Crescent General Hospital",
+          "subtotal": "22278.71",
+          "tax": "4455.74",
+          "total": "26734.45",
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Network cable 5m",
+              "quantity": "7",
+              "unit_price": "199.64",
+              "amount": "1437.48"
+            },
+            {
+              "description": "Cooking oil 5L",
+              "quantity": "39",
+              "unit_price": "81.33",
+              "amount": "3171.87"
+            },
+            {
+              "description": "Toner cartridge black",
+              "quantity": "37",
+              "unit_price": "28.91",
+              "amount": "1069.67"
+            },
+            {
+              "description": "Nitrile gloves box",
+              "quantity": "23",
+              "unit_price": "351.13",
+              "amount": "8075.99"
+            },
+            {
+              "description": "Consulting hours",
+              "quantity": "28",
+              "unit_price": "244.85",
+              "amount": "6855.80"
+            },
+            {
+              "description": "Hand sanitizer 500ml",
+              "quantity": "5",
+              "unit_price": "333.58",
+              "amount": "1667.90"
+            }
+          ],
+          "template": "A",
+          "planted": [
+            "line_item_mismatch"
+          ],
+          "duplicate_of": null,
+          "expected_issues": [
+            {
+              "code": "LINE_ITEM_MISMATCH",
+              "field": "line_items[0].amount"
+            }
+          ]
+        }
+      ],
+      "upload_order": 40
+    },
+    {
+      "file": "files/invoices_eu.csv",
+      "carrier": "csv",
+      "file_type": "csv",
+      "noise": null,
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G041",
+          "invoice_number": "TI255287",
+          "invoice_date": "2025-02-13",
+          "supplier_name": "Karnaphuli Packaging Ltd",
+          "customer_name": "Kingfisher Hotels Ltd",
+          "subtotal": "476585.44",
+          "tax": "71487.82",
+          "total": "548073.26",
+          "currency": "BDT",
+          "line_items": [],
+          "template": "C",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        },
+        {
+          "id": "G042",
+          "invoice_number": "TI255294",
+          "invoice_date": "2025-07-27",
+          "supplier_name": "Copperfield Hardware Co",
+          "customer_name": "Silverline Pharmacy",
+          "subtotal": "9588.68",
+          "tax": "1917.74",
+          "total": "11501.92",
+          "currency": "EUR",
+          "line_items": [],
+          "template": "A",
+          "planted": [
+            "total_mismatch"
+          ],
+          "duplicate_of": null,
+          "expected_issues": [
+            {
+              "code": "TOTAL_MISMATCH",
+              "field": "total"
+            }
+          ]
+        },
+        {
+          "id": "G043",
+          "invoice_number": "TI255301",
+          "invoice_date": "2025-10-02",
+          "supplier_name": "Copperfield Hardware Co",
+          "customer_name": "Nimbus Retail Ltd",
+          "subtotal": "22042.32",
+          "tax": "4408.46",
+          "total": "26450.78",
+          "currency": "EUR",
+          "line_items": [],
+          "template": "B",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        },
+        {
+          "id": "G044",
+          "invoice_number": "INV-2025-1044",
+          "invoice_date": "2025-01-28",
+          "supplier_name": "Greenleaf Logistics",
+          "customer_name": "Riverside Care Home",
+          "subtotal": "256813.47",
+          "tax": "19261.01",
+          "total": "276074.48",
+          "currency": "BDT",
+          "line_items": [],
+          "template": "C",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 41
+    },
+    {
+      "file": "files/invoices_legacy.xls",
+      "carrier": "xls",
+      "file_type": "xls",
+      "noise": null,
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G045",
+          "invoice_number": "BL/25/345",
+          "invoice_date": "2025-03-18",
+          "supplier_name": "Jamuna Paper House",
+          "customer_name": "Riverside Care Home",
+          "subtotal": "289249.20",
+          "tax": "43387.38",
+          "total": "332636.58",
+          "currency": "BDT",
+          "line_items": [],
+          "template": "A",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        },
+        {
+          "id": "G046",
+          "invoice_number": "INV-2026-1046",
+          "invoice_date": "2026-08-19",
+          "supplier_name": "Orbitron Electronics Inc",
+          "customer_name": "Riverside Care Home",
+          "subtotal": "173817.90",
+          "tax": "26072.69",
+          "total": "199890.59",
+          "currency": "BDT",
+          "line_items": [],
+          "template": "B",
+          "planted": [],
+          "duplicate_of": null,
+          "expected_issues": []
+        }
+      ],
+      "upload_order": 42
+    },
+    {
+      "file": "files/g056_digital_copy.pdf",
+      "carrier": "digital_pdf",
+      "file_type": "pdf",
+      "noise": null,
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [
+        "DUPLICATE_FILE"
+      ],
+      "invoices": [
+        {
+          "id": "G056-copy",
+          "invoice_number": "INV-2026-1056",
+          "invoice_date": "2026-05-30",
+          "supplier_name": "Greenleaf Logistics",
+          "customer_name": "Riverside Care Home",
+          "subtotal": "54973.76",
+          "tax": "8246.06",
+          "total": "63219.82",
+          "currency": "BDT",
+          "line_items": [
+            {
+              "description": "Steel shelving unit",
+              "quantity": "8",
+              "unit_price": "6871.72",
+              "amount": "54973.76"
+            }
+          ],
+          "template": "C",
+          "planted": [
+            "duplicate_file"
+          ],
+          "duplicate_of": "G056",
+          "expected_issues": [
+            {
+              "code": "DUPLICATE_INVOICE",
+              "field": "invoice_number"
+            }
+          ]
+        }
+      ],
+      "upload_order": 43
+    },
+    {
+      "file": "files/g049-dup_resent_clean.png",
+      "carrier": "png",
+      "file_type": "png",
+      "noise": "clean",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G049-dup",
+          "invoice_number": "BL/25/349",
+          "invoice_date": "2025-08-06",
+          "supplier_name": "Rivergate Industrial Supply",
+          "customer_name": "Silverline Pharmacy",
+          "subtotal": "2630.55",
+          "tax": "210.44",
+          "total": "2840.99",
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Water dispenser rental",
+              "quantity": "15",
+              "unit_price": "175.37",
+              "amount": "2630.55"
+            }
+          ],
+          "template": "B",
+          "planted": [
+            "duplicate_invoice"
+          ],
+          "duplicate_of": "G049",
+          "expected_issues": [
+            {
+              "code": "DUPLICATE_INVOICE",
+              "field": "invoice_number"
+            }
+          ]
+        }
+      ],
+      "upload_order": 44
+    },
+    {
+      "file": "files/g058-dup_resent_low.png",
+      "carrier": "png",
+      "file_type": "png",
+      "noise": "low",
+      "expect_status": "COMPLETED",
+      "expected_error": null,
+      "expected_document_issues": [],
+      "invoices": [
+        {
+          "id": "G058-dup",
+          "invoice_number": "BL/26/358",
+          "invoice_date": "2026-08-31",
+          "supplier_name": "Copperfield Hardware Co",
+          "customer_name": "Kingfisher Hotels Ltd",
+          "subtotal": "38598.56",
+          "tax": "7333.73",
+          "total": "45932.29",
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Thermometer digital",
+              "quantity": "22",
+              "unit_price": "363.70",
+              "amount": "8001.40"
+            },
+            {
+              "description": "USB keyboard",
+              "quantity": "35",
+              "unit_price": "249.20",
+              "amount": "8722.00"
+            },
+            {
+              "description": "Steel shelving unit",
+              "quantity": "30",
+              "unit_price": "212.88",
+              "amount": "6386.40"
+            },
+            {
+              "description": "Delivery charge",
+              "quantity": "13",
+              "unit_price": "158.50",
+              "amount": "2060.50"
+            },
+            {
+              "description": "Cooking oil 5L",
+              "quantity": "37",
+              "unit_price": "252.98",
+              "amount": "9360.26"
+            },
+            {
+              "description": "Software licence annual",
+              "quantity": "15",
+              "unit_price": "271.20",
+              "amount": "4068.00"
+            }
+          ],
+          "template": "B",
+          "planted": [
+            "duplicate_invoice"
+          ],
+          "duplicate_of": "G058",
+          "expected_issues": [
+            {
+              "code": "DUPLICATE_INVOICE",
+              "field": "invoice_number"
+            }
+          ]
+        }
+      ],
+      "upload_order": 45
+    },
+    {
+      "file": "files/bad_truncated.pdf",
+      "carrier": "corrupted",
+      "file_type": "pdf",
+      "noise": null,
+      "expect_status": "FAILED",
+      "expected_error": "truncated PDF",
+      "expected_document_issues": [],
+      "invoices": [],
+      "upload_order": 46
+    },
+    {
+      "file": "files/bad_random_bytes.pdf",
+      "carrier": "corrupted",
+      "file_type": "pdf",
+      "noise": null,
+      "expect_status": "FAILED",
+      "expected_error": "not a PDF despite the extension",
+      "expected_document_issues": [],
+      "invoices": [],
+      "upload_order": 47
+    },
+    {
+      "file": "files/bad_text_as.jpg",
+      "carrier": "corrupted",
+      "file_type": "jpg",
+      "noise": null,
+      "expect_status": "FAILED",
+      "expected_error": "extension says JPG, content is text",
+      "expected_document_issues": [],
+      "invoices": [],
+      "upload_order": 48
+    },
+    {
+      "file": "files/bad_empty.csv",
+      "carrier": "corrupted",
+      "file_type": "csv",
+      "noise": null,
+      "expect_status": "REJECTED",
+      "expected_error": "empty file",
+      "expected_document_issues": [],
+      "invoices": [],
+      "upload_order": 49
+    },
+    {
+      "file": "files/bad_truncated.xlsx",
+      "carrier": "corrupted",
+      "file_type": "xlsx",
+      "noise": null,
+      "expect_status": "FAILED",
+      "expected_error": "truncated XLSX (broken zip)",
+      "expected_document_issues": [],
+      "invoices": [],
+      "upload_order": 50
+    },
+    {
+      "file": "files/bad_encrypted.pdf",
+      "carrier": "corrupted",
+      "file_type": "pdf",
+      "noise": null,
+      "expect_status": "FAILED",
+      "expected_error": "password-protected PDF",
+      "expected_document_issues": [],
+      "invoices": [],
+      "upload_order": 51
+    }
+  ]
+}

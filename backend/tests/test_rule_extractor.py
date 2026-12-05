@@ -61,6 +61,20 @@ def test_labels_with_value_on_next_line_and_two_columns() -> None:
     assert result.currency == "USD"
 
 
+def test_multi_word_label_in_second_column_is_cut() -> None:
+    text = "TAX INVOICE\nSupplier: Acme Trading Ltd Invoice #: TI-501\nCustomer: Globex Corporation Invoice Date: 05 Dec 2026\nTotal: 10.00"
+    result = extract_rules(_segment(text))
+    assert result.customer_name == "Globex Corporation"
+    assert result.supplier_name == "Acme Trading Ltd"
+
+
+def test_supplier_fallback_skips_customer_and_item_lines() -> None:
+    no_supplier = "INVOICE\nInvoice No: INV-9\nBill To: Riverside Care Home\nDescription Qty Unit Price Amount\nOffice chair 2 50.00 100.00\nTotal: 100.00"
+    result = extract_rules(_segment(no_supplier))
+    assert result.supplier_name is None
+    assert result.customer_name == "Riverside Care Home"
+
+
 def test_missing_values_stay_null() -> None:
     result = extract_rules(_segment("Some letter without invoice data\nRegards"))
     assert result.invoice_number is None and result.total is None and result.invoice_date is None

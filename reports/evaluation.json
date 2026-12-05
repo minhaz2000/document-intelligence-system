@@ -1,0 +1,2835 @@
+{
+  "timestamp": "2026-12-05 12:39:15",
+  "mode": "both",
+  "llm_model": "gemini-3.5-flash-lite",
+  "embedding_model": "gemini-embedding-001",
+  "llm_retry": {
+    "max_retries": 3,
+    "base_seconds": 30.0
+  },
+  "dataset": {
+    "n": 60,
+    "seed": 42,
+    "files": 52,
+    "invoices": 63
+  },
+  "machine": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "cpu_count": 8,
+    "ram_gb": 7.8,
+    "python": "3.12.10",
+    "tesseract": "5.4.0.20240606"
+  },
+  "runs": {
+    "rules": {
+      "wall_seconds": 272.31,
+      "metrics": {
+        "invoices_expected": 63,
+        "invoices_not_found": 0,
+        "spurious_invoices": 0,
+        "field_accuracy": {
+          "invoice_number": 0.7937,
+          "invoice_date": 0.9048,
+          "supplier_name": 0.8571,
+          "customer_name": 0.873,
+          "subtotal": 0.8413,
+          "tax": 0.8571,
+          "total": 0.8254,
+          "currency": 0.9206
+        },
+        "overall_field_accuracy": 0.8591,
+        "fields_scored": 504,
+        "line_items": {
+          "precision": 0.9732,
+          "recall": 0.7143,
+          "f1": 0.8239,
+          "tp": 145,
+          "fp": 4,
+          "fn": 58
+        },
+        "accuracy_by_file_type": {
+          "csv": {
+            "field_accuracy": 1.0,
+            "invoices": 4
+          },
+          "digital_pdf": {
+            "field_accuracy": 0.9917,
+            "invoices": 15
+          },
+          "jpg": {
+            "field_accuracy": 0.7083,
+            "invoices": 6
+          },
+          "multi_pdf": {
+            "field_accuracy": 1.0,
+            "invoices": 6
+          },
+          "png": {
+            "field_accuracy": 0.6406,
+            "invoices": 8
+          },
+          "scanned_pdf": {
+            "field_accuracy": 0.6406,
+            "invoices": 8
+          },
+          "tiff": {
+            "field_accuracy": 0.7917,
+            "invoices": 6
+          },
+          "xls": {
+            "field_accuracy": 1.0,
+            "invoices": 2
+          },
+          "xlsx": {
+            "field_accuracy": 1.0,
+            "invoices": 8
+          }
+        },
+        "accuracy_by_noise": {
+          "clean": {
+            "field_accuracy": 0.9167,
+            "invoices": 9
+          },
+          "high": {
+            "field_accuracy": 0.0417,
+            "invoices": 6
+          },
+          "low": {
+            "field_accuracy": 0.9107,
+            "invoices": 7
+          },
+          "medium": {
+            "field_accuracy": 0.7292,
+            "invoices": 6
+          },
+          "none (digital/spreadsheet)": {
+            "field_accuracy": 0.9964,
+            "invoices": 35
+          }
+        },
+        "validation_issues": {
+          "overall": {
+            "precision": 0.3404,
+            "recall": 0.7273,
+            "f1": 0.4637,
+            "tp": 16,
+            "fp": 31,
+            "fn": 6
+          },
+          "by_code": {
+            "MISSING_FIELD": {
+              "precision": 0.1481,
+              "recall": 0.6667,
+              "f1": 0.2424,
+              "tp": 4,
+              "fp": 23,
+              "fn": 2
+            },
+            "INVALID_DATE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "LINE_ITEM_MISMATCH": {
+              "precision": 0.3333,
+              "recall": 0.3333,
+              "f1": 0.3333,
+              "tp": 1,
+              "fp": 2,
+              "fn": 2
+            },
+            "SUBTOTAL_MISMATCH": {
+              "precision": 0.3333,
+              "recall": 0.6667,
+              "f1": 0.4444,
+              "tp": 2,
+              "fp": 4,
+              "fn": 1
+            },
+            "TOTAL_MISMATCH": {
+              "precision": 0.6667,
+              "recall": 0.8,
+              "f1": 0.7273,
+              "tp": 4,
+              "fp": 2,
+              "fn": 1
+            },
+            "DUPLICATE_INVOICE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "DUPLICATE_FILE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "unscored_issue_counts": {
+          "LOW_CONFIDENCE": 38
+        },
+        "false_positive_causes": {
+          "MISSING_FIELD: value is printed but was not extracted": 23,
+          "SUBTOTAL_MISMATCH: line items missing or misread": 4,
+          "LINE_ITEM_MISMATCH: quantity, price or amount misread": 2,
+          "TOTAL_MISMATCH: subtotal, tax or total misread": 2
+        },
+        "false_positive_inputs": {
+          "OCR (high)": 21,
+          "OCR (low)": 5,
+          "OCR (medium)": 5
+        },
+        "false_positives": [
+          {
+            "invoice": "G008",
+            "file": "files/g008_scanned_pdf_low.pdf",
+            "code": "MISSING_FIELD",
+            "field": "total",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (low)"
+          },
+          {
+            "invoice": "G010",
+            "file": "files/g010_scanned_pdf_high.pdf",
+            "code": "MISSING_FIELD",
+            "field": "total",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G010",
+            "file": "files/g010_scanned_pdf_high.pdf",
+            "code": "MISSING_FIELD",
+            "field": "invoice_date",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G010",
+            "file": "files/g010_scanned_pdf_high.pdf",
+            "code": "MISSING_FIELD",
+            "field": "invoice_number",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G013",
+            "file": "files/g013_scanned_pdf_medium.pdf",
+            "code": "LINE_ITEM_MISMATCH",
+            "field": null,
+            "cause": "LINE_ITEM_MISMATCH: quantity, price or amount misread",
+            "input": "OCR (medium)"
+          },
+          {
+            "invoice": "G013",
+            "file": "files/g013_scanned_pdf_medium.pdf",
+            "code": "SUBTOTAL_MISMATCH",
+            "field": null,
+            "cause": "SUBTOTAL_MISMATCH: line items missing or misread",
+            "input": "OCR (medium)"
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "code": "MISSING_FIELD",
+            "field": "total",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "code": "MISSING_FIELD",
+            "field": "invoice_date",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "code": "MISSING_FIELD",
+            "field": "supplier_name",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "code": "MISSING_FIELD",
+            "field": "invoice_number",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G016",
+            "file": "files/g016_jpg_low.jpg",
+            "code": "SUBTOTAL_MISMATCH",
+            "field": null,
+            "cause": "SUBTOTAL_MISMATCH: line items missing or misread",
+            "input": "OCR (low)"
+          },
+          {
+            "invoice": "G018",
+            "file": "files/g018_jpg_high.jpg",
+            "code": "MISSING_FIELD",
+            "field": "invoice_date",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G018",
+            "file": "files/g018_jpg_high.jpg",
+            "code": "MISSING_FIELD",
+            "field": "invoice_number",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G020",
+            "file": "files/g020_jpg_low.jpg",
+            "code": "SUBTOTAL_MISMATCH",
+            "field": null,
+            "cause": "SUBTOTAL_MISMATCH: line items missing or misread",
+            "input": "OCR (low)"
+          },
+          {
+            "invoice": "G021",
+            "file": "files/g021_png_medium.png",
+            "code": "TOTAL_MISMATCH",
+            "field": null,
+            "cause": "TOTAL_MISMATCH: subtotal, tax or total misread",
+            "input": "OCR (medium)"
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "code": "MISSING_FIELD",
+            "field": "total",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "code": "MISSING_FIELD",
+            "field": "invoice_date",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "code": "MISSING_FIELD",
+            "field": "supplier_name",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "code": "MISSING_FIELD",
+            "field": "invoice_number",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G024",
+            "file": "files/g024_png_low.png",
+            "code": "LINE_ITEM_MISMATCH",
+            "field": null,
+            "cause": "LINE_ITEM_MISMATCH: quantity, price or amount misread",
+            "input": "OCR (low)"
+          },
+          {
+            "invoice": "G025",
+            "file": "files/g025_png_medium.png",
+            "code": "TOTAL_MISMATCH",
+            "field": null,
+            "cause": "TOTAL_MISMATCH: subtotal, tax or total misread",
+            "input": "OCR (medium)"
+          },
+          {
+            "invoice": "G025",
+            "file": "files/g025_png_medium.png",
+            "code": "MISSING_FIELD",
+            "field": "supplier_name",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (medium)"
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "code": "MISSING_FIELD",
+            "field": "total",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "code": "MISSING_FIELD",
+            "field": "invoice_date",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "code": "MISSING_FIELD",
+            "field": "supplier_name",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "code": "MISSING_FIELD",
+            "field": "invoice_number",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "code": "MISSING_FIELD",
+            "field": "total",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "code": "MISSING_FIELD",
+            "field": "invoice_date",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "code": "MISSING_FIELD",
+            "field": "supplier_name",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "code": "MISSING_FIELD",
+            "field": "invoice_number",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G058-dup",
+            "file": "files/g058-dup_resent_low.png",
+            "code": "SUBTOTAL_MISMATCH",
+            "field": null,
+            "cause": "SUBTOTAL_MISMATCH: line items missing or misread",
+            "input": "OCR (low)"
+          }
+        ],
+        "needs_review": {
+          "planted_error_invoices_flagged": 0.9524,
+          "clean_invoices_flagged": 0.5476,
+          "clean_flagged": 23,
+          "planted_flagged": 20,
+          "clean_passed": 19,
+          "planted_missed": 1
+        },
+        "extraction_methods": {
+          "rules": 49,
+          "spreadsheet": 14
+        },
+        "documents": {
+          "total": 52,
+          "success_rate": 1.0,
+          "failure_rate": 0.1154,
+          "bad_files_rejected_rate": 1.0,
+          "statuses": [
+            {
+              "file": "files/g047_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 0.14,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g048_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 0.081,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g049_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 0.091,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g050_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 0.101,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g051_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 0.156,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g052_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 0.089,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g053_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 0.075,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g054_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 0.078,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g055_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 0.068,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g056_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 0.071,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g057_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 0.098,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g058_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 0.096,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g059_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 0.078,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g060_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 0.066,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/multi_invoice.pdf",
+              "carrier": "multi_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 0.46,
+              "attempts": 1,
+              "pages": 6
+            },
+            {
+              "file": "files/g007_scanned_pdf_clean.pdf",
+              "carrier": "scanned_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 4.953,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g008_scanned_pdf_low.pdf",
+              "carrier": "scanned_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 8.117,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g009_scanned_pdf_medium.pdf",
+              "carrier": "scanned_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 8.289,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g010_scanned_pdf_high.pdf",
+              "carrier": "scanned_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 25.816,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g011_scanned_pdf_clean.pdf",
+              "carrier": "scanned_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 4.84,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g012_scanned_pdf_low.pdf",
+              "carrier": "scanned_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 7.068,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g013_scanned_pdf_medium.pdf",
+              "carrier": "scanned_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 7.284,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g014_scanned_pdf_high.pdf",
+              "carrier": "scanned_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 25.345,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g015_jpg_clean.jpg",
+              "carrier": "jpg",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 3.619,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g016_jpg_low.jpg",
+              "carrier": "jpg",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 4.632,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g017_jpg_medium.jpg",
+              "carrier": "jpg",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 9.546,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g018_jpg_high.jpg",
+              "carrier": "jpg",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 11.05,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g019_jpg_clean.jpg",
+              "carrier": "jpg",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 3.473,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g020_jpg_low.jpg",
+              "carrier": "jpg",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 4.814,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g021_png_medium.png",
+              "carrier": "png",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 9.417,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g022_png_high.png",
+              "carrier": "png",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 13.388,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g023_png_clean.png",
+              "carrier": "png",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 5.673,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g024_png_low.png",
+              "carrier": "png",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 7.668,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g025_png_medium.png",
+              "carrier": "png",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 15.613,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g026_png_high.png",
+              "carrier": "png",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 16.69,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g027_g028_tiff_clean.tiff",
+              "carrier": "tiff",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 11.623,
+              "attempts": 1,
+              "pages": 2
+            },
+            {
+              "file": "files/g029_tiff_low.tiff",
+              "carrier": "tiff",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 8.035,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g030_tiff_medium.tiff",
+              "carrier": "tiff",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 13.535,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g031_tiff_high.tiff",
+              "carrier": "tiff",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 15.659,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g032_tiff_clean.tiff",
+              "carrier": "tiff",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 5.275,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/invoices_register.xlsx",
+              "carrier": "xlsx",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 0.959,
+              "attempts": 1,
+              "pages": 3
+            },
+            {
+              "file": "files/invoices_eu.csv",
+              "carrier": "csv",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 0.108,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/invoices_legacy.xls",
+              "carrier": "xls",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 0.098,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g056_digital_copy.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 0.129,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g049-dup_resent_clean.png",
+              "carrier": "png",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 4.899,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g058-dup_resent_low.png",
+              "carrier": "png",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 7.911,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/bad_truncated.pdf",
+              "carrier": "corrupted",
+              "expected": "FAILED",
+              "actual": "FAILED",
+              "error_message": "PDF is corrupted or truncated: Unexpected EOF",
+              "seconds": 0.035,
+              "attempts": 1,
+              "pages": null
+            },
+            {
+              "file": "files/bad_random_bytes.pdf",
+              "carrier": "corrupted",
+              "expected": "FAILED",
+              "actual": "FAILED",
+              "error_message": "File has extension '.pdf' but contains plain text",
+              "seconds": 0.0,
+              "attempts": 0,
+              "pages": null
+            },
+            {
+              "file": "files/bad_text_as.jpg",
+              "carrier": "corrupted",
+              "expected": "FAILED",
+              "actual": "FAILED",
+              "error_message": "File has extension '.jpg' but contains plain text",
+              "seconds": 0.0,
+              "attempts": 0,
+              "pages": null
+            },
+            {
+              "file": "files/bad_empty.csv",
+              "carrier": "corrupted",
+              "expected": "REJECTED",
+              "actual": "REJECTED",
+              "error_message": "File is empty",
+              "seconds": 0.0,
+              "attempts": 0,
+              "pages": null
+            },
+            {
+              "file": "files/bad_truncated.xlsx",
+              "carrier": "corrupted",
+              "expected": "FAILED",
+              "actual": "FAILED",
+              "error_message": "File looks like a ZIP/XLSX package but cannot be opened: File is not a zip file",
+              "seconds": 0.0,
+              "attempts": 0,
+              "pages": null
+            },
+            {
+              "file": "files/bad_encrypted.pdf",
+              "carrier": "corrupted",
+              "expected": "FAILED",
+              "actual": "FAILED",
+              "error_message": "PDF is password protected",
+              "seconds": 0.053,
+              "attempts": 1,
+              "pages": null
+            }
+          ]
+        },
+        "timing_seconds": {
+          "per_document": {
+            "mean": 5.81,
+            "p50": 4.827,
+            "p95": 16.432,
+            "n": 46
+          },
+          "per_page": {
+            "mean": 5.662,
+            "p50": 4.827,
+            "p95": 16.432,
+            "n": 46
+          }
+        },
+        "field_errors": [
+          {
+            "invoice": "G060",
+            "file": "files/g060_digital.pdf",
+            "field": "supplier_name",
+            "expected": null,
+            "actual": "Currency: BDT"
+          },
+          {
+            "invoice": "G007",
+            "file": "files/g007_scanned_pdf_clean.pdf",
+            "field": "subtotal",
+            "expected": "6397.32",
+            "actual": null
+          },
+          {
+            "invoice": "G007",
+            "file": "files/g007_scanned_pdf_clean.pdf",
+            "field": "tax",
+            "expected": "1279.46",
+            "actual": null
+          },
+          {
+            "invoice": "G007",
+            "file": "files/g007_scanned_pdf_clean.pdf",
+            "field": "total",
+            "expected": "7676.78",
+            "actual": "3063.28"
+          },
+          {
+            "invoice": "G008",
+            "file": "files/g008_scanned_pdf_low.pdf",
+            "field": "subtotal",
+            "expected": "18168.22",
+            "actual": null
+          },
+          {
+            "invoice": "G008",
+            "file": "files/g008_scanned_pdf_low.pdf",
+            "field": "tax",
+            "expected": "1453.46",
+            "actual": null
+          },
+          {
+            "invoice": "G008",
+            "file": "files/g008_scanned_pdf_low.pdf",
+            "field": "total",
+            "expected": "19621.68",
+            "actual": null
+          },
+          {
+            "invoice": "G009",
+            "file": "files/g009_scanned_pdf_medium.pdf",
+            "field": "supplier_name",
+            "expected": null,
+            "actual": "Currency: EUR"
+          },
+          {
+            "invoice": "G010",
+            "file": "files/g010_scanned_pdf_high.pdf",
+            "field": "invoice_number",
+            "expected": "BL/26/310",
+            "actual": null
+          },
+          {
+            "invoice": "G010",
+            "file": "files/g010_scanned_pdf_high.pdf",
+            "field": "invoice_date",
+            "expected": "2026-10-09",
+            "actual": null
+          },
+          {
+            "invoice": "G010",
+            "file": "files/g010_scanned_pdf_high.pdf",
+            "field": "supplier_name",
+            "expected": "Bluepeak Software LLC",
+            "actual": "14 ae $e ;"
+          },
+          {
+            "invoice": "G010",
+            "file": "files/g010_scanned_pdf_high.pdf",
+            "field": "customer_name",
+            "expected": "Riverside Care Home",
+            "actual": null
+          },
+          {
+            "invoice": "G010",
+            "file": "files/g010_scanned_pdf_high.pdf",
+            "field": "subtotal",
+            "expected": "775.26",
+            "actual": null
+          },
+          {
+            "invoice": "G010",
+            "file": "files/g010_scanned_pdf_high.pdf",
+            "field": "tax",
+            "expected": "62.02",
+            "actual": null
+          },
+          {
+            "invoice": "G010",
+            "file": "files/g010_scanned_pdf_high.pdf",
+            "field": "total",
+            "expected": "837.28",
+            "actual": null
+          },
+          {
+            "invoice": "G013",
+            "file": "files/g013_scanned_pdf_medium.pdf",
+            "field": "invoice_number",
+            "expected": "TI265091",
+            "actual": "T1265091"
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "field": "invoice_number",
+            "expected": "TI265098",
+            "actual": null
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "field": "invoice_date",
+            "expected": "2026-02-25",
+            "actual": null
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "field": "supplier_name",
+            "expected": "Karnaphuli Packaging Ltd",
+            "actual": null
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "field": "customer_name",
+            "expected": "Silverline Pharmacy",
+            "actual": null
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "field": "subtotal",
+            "expected": "292.04",
+            "actual": null
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "field": "tax",
+            "expected": "58.41",
+            "actual": null
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "field": "total",
+            "expected": "350.45",
+            "actual": null
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "field": "currency",
+            "expected": "EUR",
+            "actual": null
+          },
+          {
+            "invoice": "G016",
+            "file": "files/g016_jpg_low.jpg",
+            "field": "invoice_number",
+            "expected": "TI265112",
+            "actual": "T1265112"
+          },
+          {
+            "invoice": "G017",
+            "file": "files/g017_jpg_medium.jpg",
+            "field": "invoice_number",
+            "expected": "INV-2025-1017",
+            "actual": "2025-1017"
+          },
+          {
+            "invoice": "G017",
+            "file": "files/g017_jpg_medium.jpg",
+            "field": "customer_name",
+            "expected": "Crescent General Hospital",
+            "actual": null
+          },
+          {
+            "invoice": "G017",
+            "file": "files/g017_jpg_medium.jpg",
+            "field": "subtotal",
+            "expected": "64261.28",
+            "actual": null
+          },
+          {
+            "invoice": "G017",
+            "file": "files/g017_jpg_medium.jpg",
+            "field": "tax",
+            "expected": "4819.60",
+            "actual": null
+          },
+          {
+            "invoice": "G017",
+            "file": "files/g017_jpg_medium.jpg",
+            "field": "total",
+            "expected": "69080.88",
+            "actual": "30.00"
+          },
+          {
+            "invoice": "G018",
+            "file": "files/g018_jpg_high.jpg",
+            "field": "invoice_number",
+            "expected": "INV-2026-1018",
+            "actual": null
+          },
+          {
+            "invoice": "G018",
+            "file": "files/g018_jpg_high.jpg",
+            "field": "invoice_date",
+            "expected": "2026-04-15",
+            "actual": null
+          },
+          {
+            "invoice": "G018",
+            "file": "files/g018_jpg_high.jpg",
+            "field": "supplier_name",
+            "expected": "Atlas Medical Supplies",
+            "actual": "Cee Ie. ay"
+          },
+          {
+            "invoice": "G018",
+            "file": "files/g018_jpg_high.jpg",
+            "field": "customer_name",
+            "expected": "Summit Diagnostics",
+            "actual": null
+          },
+          {
+            "invoice": "G018",
+            "file": "files/g018_jpg_high.jpg",
+            "field": "subtotal",
+            "expected": "613254.91",
+            "actual": null
+          },
+          {
+            "invoice": "G018",
+            "file": "files/g018_jpg_high.jpg",
+            "field": "tax",
+            "expected": "45994.12",
+            "actual": null
+          },
+          {
+            "invoice": "G018",
+            "file": "files/g018_jpg_high.jpg",
+            "field": "currency",
+            "expected": "BDT",
+            "actual": null
+          },
+          {
+            "invoice": "G020",
+            "file": "files/g020_jpg_low.jpg",
+            "field": "invoice_number",
+            "expected": "TI255140",
+            "actual": "T1255140"
+          },
+          {
+            "invoice": "G021",
+            "file": "files/g021_png_medium.png",
+            "field": "customer_name",
+            "expected": "Summit Diagnostics",
+            "actual": null
+          },
+          {
+            "invoice": "G021",
+            "file": "files/g021_png_medium.png",
+            "field": "subtotal",
+            "expected": "116612.88",
+            "actual": "416612.88"
+          },
+          {
+            "invoice": "G021",
+            "file": "files/g021_png_medium.png",
+            "field": "total",
+            "expected": "125358.85",
+            "actual": "126358.86"
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "field": "invoice_number",
+            "expected": "INV-2025-1022",
+            "actual": null
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "field": "invoice_date",
+            "expected": "2025-02-08",
+            "actual": null
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "field": "supplier_name",
+            "expected": "Copperfield Hardware Co",
+            "actual": null
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "field": "customer_name",
+            "expected": "Nimbus Retail Ltd",
+            "actual": null
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "field": "subtotal",
+            "expected": "29801.29",
+            "actual": null
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "field": "tax",
+            "expected": "5662.25",
+            "actual": null
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "field": "total",
+            "expected": "35463.54",
+            "actual": null
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "field": "currency",
+            "expected": "EUR",
+            "actual": null
+          },
+          {
+            "invoice": "G023",
+            "file": "files/g023_png_clean.png",
+            "field": "total",
+            "expected": "289640.94",
+            "actual": "30.00"
+          },
+          {
+            "invoice": "G025",
+            "file": "files/g025_png_medium.png",
+            "field": "invoice_number",
+            "expected": "TI265175",
+            "actual": "71265175"
+          },
+          {
+            "invoice": "G025",
+            "file": "files/g025_png_medium.png",
+            "field": "supplier_name",
+            "expected": "Atlas Medical Supplies",
+            "actual": null
+          },
+          {
+            "invoice": "G025",
+            "file": "files/g025_png_medium.png",
+            "field": "total",
+            "expected": "526427.48",
+            "actual": "112432.90"
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "field": "invoice_number",
+            "expected": "BL/26/326",
+            "actual": null
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "field": "invoice_date",
+            "expected": "2026-06-10",
+            "actual": null
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "field": "supplier_name",
+            "expected": "Lumen Print Studio",
+            "actual": null
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "field": "customer_name",
+            "expected": "Crescent General Hospital",
+            "actual": null
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "field": "subtotal",
+            "expected": "7800.79",
+            "actual": null
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "field": "tax",
+            "expected": "1560.16",
+            "actual": null
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "field": "total",
+            "expected": "9371.45",
+            "actual": null
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "field": "currency",
+            "expected": "EUR",
+            "actual": null
+          },
+          {
+            "invoice": "G027",
+            "file": "files/g027_g028_tiff_clean.tiff",
+            "field": "invoice_number",
+            "expected": "TI265189",
+            "actual": "T1265189"
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "field": "invoice_number",
+            "expected": "BL/26/331",
+            "actual": null
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "field": "invoice_date",
+            "expected": "2026-03-23",
+            "actual": null
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "field": "supplier_name",
+            "expected": "Copperfield Hardware Co",
+            "actual": null
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "field": "customer_name",
+            "expected": "Brightpath School",
+            "actual": null
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "field": "subtotal",
+            "expected": "33486.92",
+            "actual": null
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "field": "tax",
+            "expected": "6697.38",
+            "actual": null
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "field": "total",
+            "expected": "40184.30",
+            "actual": null
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "field": "currency",
+            "expected": "EUR",
+            "actual": null
+          },
+          {
+            "invoice": "G032",
+            "file": "files/g032_tiff_clean.tiff",
+            "field": "invoice_number",
+            "expected": "TI255224",
+            "actual": "T1255224"
+          }
+        ]
+      }
+    },
+    "llm": {
+      "wall_seconds": 620.45,
+      "metrics": {
+        "invoices_expected": 63,
+        "invoices_not_found": 0,
+        "spurious_invoices": 0,
+        "field_accuracy": {
+          "invoice_number": 0.8095,
+          "invoice_date": 0.9048,
+          "supplier_name": 0.8571,
+          "customer_name": 0.9048,
+          "subtotal": 0.8889,
+          "tax": 0.9048,
+          "total": 0.9048,
+          "currency": 0.9206
+        },
+        "overall_field_accuracy": 0.8869,
+        "fields_scored": 504,
+        "line_items": {
+          "precision": 0.8889,
+          "recall": 0.7882,
+          "f1": 0.8355,
+          "tp": 160,
+          "fp": 20,
+          "fn": 43
+        },
+        "accuracy_by_file_type": {
+          "csv": {
+            "field_accuracy": 1.0,
+            "invoices": 4
+          },
+          "digital_pdf": {
+            "field_accuracy": 0.9917,
+            "invoices": 15
+          },
+          "jpg": {
+            "field_accuracy": 0.8125,
+            "invoices": 6
+          },
+          "multi_pdf": {
+            "field_accuracy": 1.0,
+            "invoices": 6
+          },
+          "png": {
+            "field_accuracy": 0.6875,
+            "invoices": 8
+          },
+          "scanned_pdf": {
+            "field_accuracy": 0.7344,
+            "invoices": 8
+          },
+          "tiff": {
+            "field_accuracy": 0.7917,
+            "invoices": 6
+          },
+          "xls": {
+            "field_accuracy": 1.0,
+            "invoices": 2
+          },
+          "xlsx": {
+            "field_accuracy": 1.0,
+            "invoices": 8
+          }
+        },
+        "accuracy_by_noise": {
+          "clean": {
+            "field_accuracy": 0.9722,
+            "invoices": 9
+          },
+          "high": {
+            "field_accuracy": 0.0417,
+            "invoices": 6
+          },
+          "low": {
+            "field_accuracy": 0.9643,
+            "invoices": 7
+          },
+          "medium": {
+            "field_accuracy": 0.875,
+            "invoices": 6
+          },
+          "none (digital/spreadsheet)": {
+            "field_accuracy": 0.9964,
+            "invoices": 35
+          }
+        },
+        "validation_issues": {
+          "overall": {
+            "precision": 0.4091,
+            "recall": 0.8182,
+            "f1": 0.5455,
+            "tp": 18,
+            "fp": 26,
+            "fn": 4
+          },
+          "by_code": {
+            "MISSING_FIELD": {
+              "precision": 0.16,
+              "recall": 0.6667,
+              "f1": 0.2581,
+              "tp": 4,
+              "fp": 21,
+              "fn": 2
+            },
+            "INVALID_DATE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "LINE_ITEM_MISMATCH": {
+              "precision": 0.6,
+              "recall": 1.0,
+              "f1": 0.75,
+              "tp": 3,
+              "fp": 2,
+              "fn": 0
+            },
+            "SUBTOTAL_MISMATCH": {
+              "precision": 0.5,
+              "recall": 0.6667,
+              "f1": 0.5714,
+              "tp": 2,
+              "fp": 2,
+              "fn": 1
+            },
+            "TOTAL_MISMATCH": {
+              "precision": 0.8,
+              "recall": 0.8,
+              "f1": 0.8,
+              "tp": 4,
+              "fp": 1,
+              "fn": 1
+            },
+            "DUPLICATE_INVOICE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "DUPLICATE_FILE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "unscored_issue_counts": {
+          "LOW_CONFIDENCE": 13,
+          "UNGROUNDED_VALUE": 6
+        },
+        "false_positive_causes": {
+          "MISSING_FIELD: value is printed but was not extracted": 21,
+          "LINE_ITEM_MISMATCH: quantity, price or amount misread": 2,
+          "SUBTOTAL_MISMATCH: line items missing or misread": 1,
+          "TOTAL_MISMATCH: subtotal, tax or total misread": 1,
+          "SUBTOTAL_MISMATCH: subtotal misread": 1
+        },
+        "false_positive_inputs": {
+          "OCR (high)": 21,
+          "OCR (low)": 3,
+          "OCR (medium)": 2
+        },
+        "false_positives": [
+          {
+            "invoice": "G010",
+            "file": "files/g010_scanned_pdf_high.pdf",
+            "code": "MISSING_FIELD",
+            "field": "total",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G010",
+            "file": "files/g010_scanned_pdf_high.pdf",
+            "code": "MISSING_FIELD",
+            "field": "invoice_date",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G010",
+            "file": "files/g010_scanned_pdf_high.pdf",
+            "code": "MISSING_FIELD",
+            "field": "invoice_number",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "code": "MISSING_FIELD",
+            "field": "total",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "code": "MISSING_FIELD",
+            "field": "invoice_date",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "code": "MISSING_FIELD",
+            "field": "supplier_name",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "code": "MISSING_FIELD",
+            "field": "invoice_number",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G016",
+            "file": "files/g016_jpg_low.jpg",
+            "code": "SUBTOTAL_MISMATCH",
+            "field": null,
+            "cause": "SUBTOTAL_MISMATCH: line items missing or misread",
+            "input": "OCR (low)"
+          },
+          {
+            "invoice": "G018",
+            "file": "files/g018_jpg_high.jpg",
+            "code": "MISSING_FIELD",
+            "field": "invoice_date",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G018",
+            "file": "files/g018_jpg_high.jpg",
+            "code": "MISSING_FIELD",
+            "field": "invoice_number",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G020",
+            "file": "files/g020_jpg_low.jpg",
+            "code": "LINE_ITEM_MISMATCH",
+            "field": null,
+            "cause": "LINE_ITEM_MISMATCH: quantity, price or amount misread",
+            "input": "OCR (low)"
+          },
+          {
+            "invoice": "G021",
+            "file": "files/g021_png_medium.png",
+            "code": "TOTAL_MISMATCH",
+            "field": null,
+            "cause": "TOTAL_MISMATCH: subtotal, tax or total misread",
+            "input": "OCR (medium)"
+          },
+          {
+            "invoice": "G021",
+            "file": "files/g021_png_medium.png",
+            "code": "SUBTOTAL_MISMATCH",
+            "field": null,
+            "cause": "SUBTOTAL_MISMATCH: subtotal misread",
+            "input": "OCR (medium)"
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "code": "MISSING_FIELD",
+            "field": "total",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "code": "MISSING_FIELD",
+            "field": "invoice_date",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "code": "MISSING_FIELD",
+            "field": "supplier_name",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "code": "MISSING_FIELD",
+            "field": "invoice_number",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G024",
+            "file": "files/g024_png_low.png",
+            "code": "LINE_ITEM_MISMATCH",
+            "field": null,
+            "cause": "LINE_ITEM_MISMATCH: quantity, price or amount misread",
+            "input": "OCR (low)"
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "code": "MISSING_FIELD",
+            "field": "total",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "code": "MISSING_FIELD",
+            "field": "invoice_date",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "code": "MISSING_FIELD",
+            "field": "supplier_name",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "code": "MISSING_FIELD",
+            "field": "invoice_number",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "code": "MISSING_FIELD",
+            "field": "total",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "code": "MISSING_FIELD",
+            "field": "invoice_date",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "code": "MISSING_FIELD",
+            "field": "supplier_name",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "code": "MISSING_FIELD",
+            "field": "invoice_number",
+            "cause": "MISSING_FIELD: value is printed but was not extracted",
+            "input": "OCR (high)"
+          }
+        ],
+        "needs_review": {
+          "planted_error_invoices_flagged": 1.0,
+          "clean_invoices_flagged": 0.1667,
+          "clean_passed": 35,
+          "planted_flagged": 21,
+          "clean_flagged": 7
+        },
+        "extraction_methods": {
+          "llm": 49,
+          "spreadsheet": 14
+        },
+        "documents": {
+          "total": 52,
+          "success_rate": 1.0,
+          "failure_rate": 0.1154,
+          "bad_files_rejected_rate": 1.0,
+          "statuses": [
+            {
+              "file": "files/g047_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 6.012,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g048_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 3.96,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g049_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 3.695,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g050_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 4.789,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g051_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 3.206,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g052_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 3.644,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g053_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 3.985,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g054_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 5.094,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g055_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 4.535,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g056_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 2.754,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g057_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 3.091,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g058_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 3.102,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g059_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 2.979,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g060_digital.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 2.548,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/multi_invoice.pdf",
+              "carrier": "multi_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 56.078,
+              "attempts": 1,
+              "pages": 6
+            },
+            {
+              "file": "files/g007_scanned_pdf_clean.pdf",
+              "carrier": "scanned_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 10.495,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g008_scanned_pdf_low.pdf",
+              "carrier": "scanned_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 15.497,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g009_scanned_pdf_medium.pdf",
+              "carrier": "scanned_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 44.861,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g010_scanned_pdf_high.pdf",
+              "carrier": "scanned_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 38.777,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g011_scanned_pdf_clean.pdf",
+              "carrier": "scanned_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 8.743,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g012_scanned_pdf_low.pdf",
+              "carrier": "scanned_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 11.938,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g013_scanned_pdf_medium.pdf",
+              "carrier": "scanned_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 12.979,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g014_scanned_pdf_high.pdf",
+              "carrier": "scanned_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 37.755,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g015_jpg_clean.jpg",
+              "carrier": "jpg",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 6.959,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g016_jpg_low.jpg",
+              "carrier": "jpg",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 8.313,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g017_jpg_medium.jpg",
+              "carrier": "jpg",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 15.33,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g018_jpg_high.jpg",
+              "carrier": "jpg",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 15.343,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g019_jpg_clean.jpg",
+              "carrier": "jpg",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 7.274,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g020_jpg_low.jpg",
+              "carrier": "jpg",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 9.703,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g021_png_medium.png",
+              "carrier": "png",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 15.145,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g022_png_high.png",
+              "carrier": "png",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 15.555,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g023_png_clean.png",
+              "carrier": "png",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 9.114,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g024_png_low.png",
+              "carrier": "png",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 10.936,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g025_png_medium.png",
+              "carrier": "png",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 19.53,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g026_png_high.png",
+              "carrier": "png",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 19.649,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g027_g028_tiff_clean.tiff",
+              "carrier": "tiff",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 18.233,
+              "attempts": 1,
+              "pages": 2
+            },
+            {
+              "file": "files/g029_tiff_low.tiff",
+              "carrier": "tiff",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 10.014,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g030_tiff_medium.tiff",
+              "carrier": "tiff",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 14.154,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g031_tiff_high.tiff",
+              "carrier": "tiff",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 48.83,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g032_tiff_clean.tiff",
+              "carrier": "tiff",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 7.151,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/invoices_register.xlsx",
+              "carrier": "xlsx",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 4.382,
+              "attempts": 1,
+              "pages": 3
+            },
+            {
+              "file": "files/invoices_eu.csv",
+              "carrier": "csv",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 1.93,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/invoices_legacy.xls",
+              "carrier": "xls",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 1.099,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g056_digital_copy.pdf",
+              "carrier": "digital_pdf",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 36.805,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g049-dup_resent_clean.png",
+              "carrier": "png",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 13.532,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/g058-dup_resent_low.png",
+              "carrier": "png",
+              "expected": "COMPLETED",
+              "actual": "COMPLETED",
+              "error_message": null,
+              "seconds": 11.521,
+              "attempts": 1,
+              "pages": 1
+            },
+            {
+              "file": "files/bad_truncated.pdf",
+              "carrier": "corrupted",
+              "expected": "FAILED",
+              "actual": "FAILED",
+              "error_message": "PDF is corrupted or truncated: Unexpected EOF",
+              "seconds": 0.072,
+              "attempts": 1,
+              "pages": null
+            },
+            {
+              "file": "files/bad_random_bytes.pdf",
+              "carrier": "corrupted",
+              "expected": "FAILED",
+              "actual": "FAILED",
+              "error_message": "File has extension '.pdf' but contains plain text",
+              "seconds": 0.0,
+              "attempts": 0,
+              "pages": null
+            },
+            {
+              "file": "files/bad_text_as.jpg",
+              "carrier": "corrupted",
+              "expected": "FAILED",
+              "actual": "FAILED",
+              "error_message": "File has extension '.jpg' but contains plain text",
+              "seconds": 0.0,
+              "attempts": 0,
+              "pages": null
+            },
+            {
+              "file": "files/bad_empty.csv",
+              "carrier": "corrupted",
+              "expected": "REJECTED",
+              "actual": "REJECTED",
+              "error_message": "File is empty",
+              "seconds": 0.0,
+              "attempts": 0,
+              "pages": null
+            },
+            {
+              "file": "files/bad_truncated.xlsx",
+              "carrier": "corrupted",
+              "expected": "FAILED",
+              "actual": "FAILED",
+              "error_message": "File looks like a ZIP/XLSX package but cannot be opened: File is not a zip file",
+              "seconds": 0.0,
+              "attempts": 0,
+              "pages": null
+            },
+            {
+              "file": "files/bad_encrypted.pdf",
+              "carrier": "corrupted",
+              "expected": "FAILED",
+              "actual": "FAILED",
+              "error_message": "PDF is password protected",
+              "seconds": 0.033,
+              "attempts": 1,
+              "pages": null
+            }
+          ]
+        },
+        "timing_seconds": {
+          "per_document": {
+            "mean": 13.283,
+            "p50": 9.408,
+            "p95": 43.34,
+            "n": 46
+          },
+          "per_page": {
+            "mean": 12.005,
+            "p50": 9.115,
+            "p95": 38.521,
+            "n": 46
+          }
+        },
+        "field_errors": [
+          {
+            "invoice": "G060",
+            "file": "files/g060_digital.pdf",
+            "field": "supplier_name",
+            "expected": null,
+            "actual": "Currency: BDT"
+          },
+          {
+            "invoice": "G009",
+            "file": "files/g009_scanned_pdf_medium.pdf",
+            "field": "supplier_name",
+            "expected": null,
+            "actual": "Currency: EUR"
+          },
+          {
+            "invoice": "G010",
+            "file": "files/g010_scanned_pdf_high.pdf",
+            "field": "invoice_number",
+            "expected": "BL/26/310",
+            "actual": null
+          },
+          {
+            "invoice": "G010",
+            "file": "files/g010_scanned_pdf_high.pdf",
+            "field": "invoice_date",
+            "expected": "2026-10-09",
+            "actual": null
+          },
+          {
+            "invoice": "G010",
+            "file": "files/g010_scanned_pdf_high.pdf",
+            "field": "supplier_name",
+            "expected": "Bluepeak Software LLC",
+            "actual": "14 ae $e ;"
+          },
+          {
+            "invoice": "G010",
+            "file": "files/g010_scanned_pdf_high.pdf",
+            "field": "customer_name",
+            "expected": "Riverside Care Home",
+            "actual": null
+          },
+          {
+            "invoice": "G010",
+            "file": "files/g010_scanned_pdf_high.pdf",
+            "field": "subtotal",
+            "expected": "775.26",
+            "actual": null
+          },
+          {
+            "invoice": "G010",
+            "file": "files/g010_scanned_pdf_high.pdf",
+            "field": "tax",
+            "expected": "62.02",
+            "actual": null
+          },
+          {
+            "invoice": "G010",
+            "file": "files/g010_scanned_pdf_high.pdf",
+            "field": "total",
+            "expected": "837.28",
+            "actual": null
+          },
+          {
+            "invoice": "G013",
+            "file": "files/g013_scanned_pdf_medium.pdf",
+            "field": "invoice_number",
+            "expected": "TI265091",
+            "actual": "T1265091"
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "field": "invoice_number",
+            "expected": "TI265098",
+            "actual": null
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "field": "invoice_date",
+            "expected": "2026-02-25",
+            "actual": null
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "field": "supplier_name",
+            "expected": "Karnaphuli Packaging Ltd",
+            "actual": null
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "field": "customer_name",
+            "expected": "Silverline Pharmacy",
+            "actual": null
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "field": "subtotal",
+            "expected": "292.04",
+            "actual": null
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "field": "tax",
+            "expected": "58.41",
+            "actual": null
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "field": "total",
+            "expected": "350.45",
+            "actual": null
+          },
+          {
+            "invoice": "G014",
+            "file": "files/g014_scanned_pdf_high.pdf",
+            "field": "currency",
+            "expected": "EUR",
+            "actual": null
+          },
+          {
+            "invoice": "G016",
+            "file": "files/g016_jpg_low.jpg",
+            "field": "invoice_number",
+            "expected": "TI265112",
+            "actual": "T1265112"
+          },
+          {
+            "invoice": "G018",
+            "file": "files/g018_jpg_high.jpg",
+            "field": "invoice_number",
+            "expected": "INV-2026-1018",
+            "actual": null
+          },
+          {
+            "invoice": "G018",
+            "file": "files/g018_jpg_high.jpg",
+            "field": "invoice_date",
+            "expected": "2026-04-15",
+            "actual": null
+          },
+          {
+            "invoice": "G018",
+            "file": "files/g018_jpg_high.jpg",
+            "field": "supplier_name",
+            "expected": "Atlas Medical Supplies",
+            "actual": "Cee Ie. ay"
+          },
+          {
+            "invoice": "G018",
+            "file": "files/g018_jpg_high.jpg",
+            "field": "customer_name",
+            "expected": "Summit Diagnostics",
+            "actual": null
+          },
+          {
+            "invoice": "G018",
+            "file": "files/g018_jpg_high.jpg",
+            "field": "subtotal",
+            "expected": "613254.91",
+            "actual": null
+          },
+          {
+            "invoice": "G018",
+            "file": "files/g018_jpg_high.jpg",
+            "field": "tax",
+            "expected": "45994.12",
+            "actual": null
+          },
+          {
+            "invoice": "G018",
+            "file": "files/g018_jpg_high.jpg",
+            "field": "currency",
+            "expected": "BDT",
+            "actual": null
+          },
+          {
+            "invoice": "G020",
+            "file": "files/g020_jpg_low.jpg",
+            "field": "invoice_number",
+            "expected": "TI255140",
+            "actual": "T1255140"
+          },
+          {
+            "invoice": "G021",
+            "file": "files/g021_png_medium.png",
+            "field": "subtotal",
+            "expected": "116612.88",
+            "actual": "416612.88"
+          },
+          {
+            "invoice": "G021",
+            "file": "files/g021_png_medium.png",
+            "field": "total",
+            "expected": "125358.85",
+            "actual": "126358.86"
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "field": "invoice_number",
+            "expected": "INV-2025-1022",
+            "actual": null
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "field": "invoice_date",
+            "expected": "2025-02-08",
+            "actual": null
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "field": "supplier_name",
+            "expected": "Copperfield Hardware Co",
+            "actual": null
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "field": "customer_name",
+            "expected": "Nimbus Retail Ltd",
+            "actual": null
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "field": "subtotal",
+            "expected": "29801.29",
+            "actual": null
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "field": "tax",
+            "expected": "5662.25",
+            "actual": null
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "field": "total",
+            "expected": "35463.54",
+            "actual": null
+          },
+          {
+            "invoice": "G022",
+            "file": "files/g022_png_high.png",
+            "field": "currency",
+            "expected": "EUR",
+            "actual": null
+          },
+          {
+            "invoice": "G025",
+            "file": "files/g025_png_medium.png",
+            "field": "invoice_number",
+            "expected": "TI265175",
+            "actual": "71265175"
+          },
+          {
+            "invoice": "G025",
+            "file": "files/g025_png_medium.png",
+            "field": "supplier_name",
+            "expected": "Atlas Medical Supplies",
+            "actual": "Alas Medicat Supplies"
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "field": "invoice_number",
+            "expected": "BL/26/326",
+            "actual": null
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "field": "invoice_date",
+            "expected": "2026-06-10",
+            "actual": null
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "field": "supplier_name",
+            "expected": "Lumen Print Studio",
+            "actual": null
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "field": "customer_name",
+            "expected": "Crescent General Hospital",
+            "actual": null
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "field": "subtotal",
+            "expected": "7800.79",
+            "actual": null
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "field": "tax",
+            "expected": "1560.16",
+            "actual": null
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "field": "total",
+            "expected": "9371.45",
+            "actual": null
+          },
+          {
+            "invoice": "G026",
+            "file": "files/g026_png_high.png",
+            "field": "currency",
+            "expected": "EUR",
+            "actual": null
+          },
+          {
+            "invoice": "G027",
+            "file": "files/g027_g028_tiff_clean.tiff",
+            "field": "invoice_number",
+            "expected": "TI265189",
+            "actual": "T1265189"
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "field": "invoice_number",
+            "expected": "BL/26/331",
+            "actual": null
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "field": "invoice_date",
+            "expected": "2026-03-23",
+            "actual": null
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "field": "supplier_name",
+            "expected": "Copperfield Hardware Co",
+            "actual": null
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "field": "customer_name",
+            "expected": "Brightpath School",
+            "actual": null
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "field": "subtotal",
+            "expected": "33486.92",
+            "actual": null
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "field": "tax",
+            "expected": "6697.38",
+            "actual": null
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "field": "total",
+            "expected": "40184.30",
+            "actual": null
+          },
+          {
+            "invoice": "G031",
+            "file": "files/g031_tiff_high.tiff",
+            "field": "currency",
+            "expected": "EUR",
+            "actual": null
+          },
+          {
+            "invoice": "G032",
+            "file": "files/g032_tiff_clean.tiff",
+            "field": "invoice_number",
+            "expected": "TI255224",
+            "actual": "T1255224"
+          }
+        ]
+      }
+    }
+  }
+}
