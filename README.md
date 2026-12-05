@@ -91,8 +91,8 @@ cd frontend; npm run dev
 - OpenAPI docs: <http://localhost:8000/docs>
 - Health: <http://localhost:8000/api/v1/health>
 
-Try it with the files in [`data/samples/`](data/samples/) (a digital PDF, a 6-invoice PDF, an XLSX, a CSV
-and a corrupted PDF). [docs/walkthrough_script.md](docs/walkthrough_script.md) is a step-by-step demo.
+Try it with the files in [`data/samples/`](data/samples/) (a digital PDF, a 6-invoice PDF, an XLSX, a CSV,
+a clean scanned JPG, a noisy scanned PNG and a corrupted PDF). [docs/walkthrough_script.md](docs/walkthrough_script.md) is a step-by-step demo.
 
 By default the API uses a SQLite file at `backend/var/app.db` and stores uploads in
 `backend/var/uploads/`. There are no migrations: after pulling schema changes (or for a clean demo),

@@ -11,12 +11,16 @@ All files come from `data/samples/` (committed to the repository):
 | `multi_invoice.pdf` | one 6-page PDF that contains 6 different invoices (segmentation) |
 | `invoices_register.xlsx` | a workbook with several sheets and both layouts; one invoice has a planted line-item error |
 | `invoices_eu.csv` | semicolon CSV with European number format (`1.234,56`); one invoice has a planted total error |
+| `g015_jpg_clean.jpg` | a clean scanned invoice photo/scan (no text layer, OCR) |
+| `g021_png_medium.png` | a medium-noise scan (blur, noise, low contrast) where OCR misreads two amounts |
 | `bad_truncated.pdf` | a corrupted (cut-off) PDF |
 
-The outcomes below were checked by running exactly this upload order against a fresh database, once
-offline (rules) and once with Gemini, on 2026-12-05. With Gemini the digital PDFs have no warnings;
-offline, the rule extractor marks some supplier names as low confidence, so those invoices also show
-"needs review". Both are fine for the demo.
+The outcomes below were checked by uploading exactly these seven files (and `g047_digital.pdf` a
+second time) to a fresh database, once offline (rules) and once with Gemini, on 2026-12-05. With
+Gemini the digital PDFs and the clean JPG have no warnings; offline, the rule extractor marks some
+supplier names as low confidence, so those invoices also show "needs review". Both are fine for the
+demo. The two images take longest because of OCR (in the evaluation run, about 7 s for the JPG and
+15 s for the PNG with Gemini); everything else finishes in a few seconds.
 
 ## Before recording (not filmed)
 
@@ -35,7 +39,7 @@ offline, the rule extractor marks some supplier names as low confidence, so thos
    <http://localhost:8000/docs>. Open File Explorer at `data\samples`.
 6. Make the browser zoom about 110% so text is readable in the recording. Close other notifications.
 
-## 0:00 – 0:30 Introduction
+## 0:00 – 0:25 Introduction
 
 Show: the Upload page.
 
@@ -44,25 +48,26 @@ invoices as PDFs, scanned images or spreadsheets, extracts the fields with Gemin
 fallback, checks the numbers, and makes everything searchable. The backend is FastAPI with a separate
 worker process; the frontend is Next.js."
 
-## 0:30 – 1:30 Upload (Task 1)
+## 0:25 – 1:05 Upload (Task 1)
 
-Do: drag all five files from `data\samples` onto the drop zone at once (`g047_digital.pdf`,
-`multi_invoice.pdf`, `invoices_register.xlsx`, `invoices_eu.csv`, `bad_truncated.pdf`).
+Do: drag all seven files from `data\samples` onto the drop zone at once (`g047_digital.pdf`,
+`multi_invoice.pdf`, `invoices_register.xlsx`, `invoices_eu.csv`, `g015_jpg_clean.jpg`,
+`g021_png_medium.png`, `bad_truncated.pdf`).
 
 Point at: each file gets its own row and upload state, then a processing progress bar.
 
-Say: "I upload five files at once. The API checks each file's real type from its first bytes, not
+Say: "I upload seven files at once: PDFs, scanned images, a spreadsheet, a CSV and one broken file. The API checks each file's real type from its first bytes, not
 from the extension, stores it under a random ID, and records a SHA-256 hash for duplicate detection.
 It answers right away with a job ID. The heavy work, OCR and the LLM calls, runs in the worker,
 never in the web request."
 
-## 1:30 – 2:15 Documents list and the corrupted file
+## 1:05 – 1:35 Documents list and the corrupted file
 
 Do: click "Documents" in the navigation. Wait until the progress bars finish (polling every 2 seconds).
 
-Point at: four documents COMPLETED, `bad_truncated.pdf` FAILED with the message
-"PDF is corrupted or truncated: Unexpected EOF". `invoices_register.xlsx` and `invoices_eu.csv` show
-"needs review".
+Point at: six documents COMPLETED (the two images finish last), `bad_truncated.pdf` FAILED with the
+message "PDF is corrupted or truncated: Unexpected EOF". `invoices_register.xlsx`, `invoices_eu.csv`
+and `g021_png_medium.png` show "needs review".
 
 Say: "The list refreshes every two seconds while something is processing. One file is broken on
 purpose: it is a PDF that was cut off. It does not crash anything; it ends as FAILED with a clear
@@ -70,7 +75,7 @@ reason. Encrypted, empty or wrongly named files are handled the same way."
 
 Optional: tick the "needs review" filter to show only documents that need a human.
 
-## 2:15 – 3:00 Multi-invoice PDF (segmentation, extraction)
+## 1:35 – 2:10 Multi-invoice PDF (segmentation, extraction)
 
 Do: open `multi_invoice.pdf`.
 
@@ -83,12 +88,38 @@ After the LLM answers, a grounding check makes sure every value really appears i
 the model made something up, the value is removed and flagged. Dates become ISO dates and money is
 stored as exact decimals."
 
-Do: click the "Text" tab, then the "History" tab.
+Do: click the "History" tab.
 
-Say: "Here is the raw text per page, with the method, text layer or OCR, and the OCR confidence for
-scanned pages. History shows every processing step the worker logged."
+Say: "History shows every processing step the worker logged, page by page."
 
-## 3:00 – 4:00 Validation and manual correction (Tasks 2 and 3)
+## 2:10 – 3:10 Scanned images: OCR (Task 1) and validation catching an OCR error
+
+Do: go back to Documents and open `g015_jpg_clean.jpg`. Click the "Extracted text" tab.
+
+Point at: page 1 shows "OCR, confidence 95%"; then the "Extracted data" tab: invoice
+`INV-2025-1015` from Bluepeak Software LLC, total 12,185.83 EUR, four line items.
+
+Say: "This is a scanned invoice: an image with no text layer. The worker cleans the image first,
+grayscale, contrast, noise removal, binarisation and rotation fix, runs Tesseract OCR on both the
+original and the cleaned version, and keeps the more confident result. On this clean scan every
+field and line item is correct."
+
+Do: open `g021_png_medium.png`. Show the "Extracted text" tab briefly, then "Extracted data".
+
+Point at: invoice `BL/26/321`: subtotal 416,612.88 and total 126,358.86, with a TOTAL_MISMATCH error
+(subtotal + tax should be 425,358.85). With Gemini there is also a SUBTOTAL_MISMATCH, because only one
+of the invoice's two line items was extracted.
+
+Say: "This scan is noisy on purpose. OCR misread two amounts: the real subtotal is 116,612.88 and the
+real total 125,358.85. Because the numbers no longer add up, validation catches it and flags the
+invoice for a human. Not every OCR mistake breaks the arithmetic, so the evaluation report lists the
+ones that slip through."
+
+Optional (if time allows): click "Edit", set subtotal `116612.88` and total `125358.85`, "Save
+correction". The TOTAL_MISMATCH disappears; the invoice stays in review because of the remaining
+issue (offline: low-confidence supplier name; with Gemini: the missing line item), which is right.
+
+## 3:10 – 4:00 Validation and manual correction (Tasks 2 and 3)
 
 Do: go back to Documents and open `invoices_eu.csv`.
 
