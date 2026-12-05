@@ -31,6 +31,8 @@ frontend/.next/
 frontend/out/
 *.tsbuildinfo
 next-env.d.ts
+# written by `next dev` / `next build`, not project content
+frontend/AGENTS.md
 
 # OS / editors
 .DS_Store

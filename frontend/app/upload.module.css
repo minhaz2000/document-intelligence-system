@@ -1,0 +1,14 @@
+.drop {
+  border: 2px dashed var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 2.5rem 1rem;
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+.dragging { border-color: var(--accent); background: var(--accent-soft); }
+.dropTitle { font-size: 1.1rem; font-weight: 600; margin: 0 0 0.25rem; }
+.hint { color: var(--muted); font-size: 0.9rem; margin: 0 0 1rem; }
+.actions { display: flex; gap: 0.5rem; margin: 1.25rem 0 0.75rem; }
+.error { display: block; color: var(--error); font-size: 0.85rem; margin-bottom: 0.25rem; }
+.link { font-size: 0.9rem; }

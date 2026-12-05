@@ -1,0 +1,8 @@
+.titleRow { display: flex; justify-content: space-between; align-items: center; }
+.filters { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; margin-bottom: 1rem; }
+.filters > div { display: flex; flex-direction: column; gap: 0.2rem; }
+.filterButtons { flex-direction: row !important; gap: 0.5rem !important; }
+.error { color: var(--error); font-size: 0.8rem; margin-top: 0.2rem; }
+.nowrap { white-space: nowrap; font-size: 0.85rem; }
+.empty { text-align: center; color: var(--muted); padding: 2rem; }
+.pager { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; color: var(--muted); font-size: 0.9rem; }

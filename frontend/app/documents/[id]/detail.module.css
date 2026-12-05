@@ -1,0 +1,38 @@
+.back { margin: 0 0 0.5rem; font-size: 0.9rem; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.head h1 { margin-bottom: 0.4rem; word-break: break-all; }
+.meta { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; align-items: center; color: var(--muted); font-size: 0.9rem; }
+.progressRow { display: flex; gap: 1rem; align-items: center; margin: 1rem 0; }
+.progressRow > :first-child { flex: 0 0 18rem; }
+.sub { color: var(--muted); font-size: 0.88rem; font-weight: normal; margin: 0.2rem 0; }
+
+.tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--border); margin: 1.25rem 0 1rem; }
+.tab { border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; padding: 0.55rem 0.9rem; color: var(--muted); }
+.tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+
+.invoice { margin-bottom: 1.25rem; }
+.invoice h3 { margin: 0; font-size: 1.1rem; }
+.invoice h4 { margin: 1.1rem 0 0.5rem; font-size: 0.95rem; }
+.invoiceHead { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.75rem; }
+.buttons { display: flex; gap: 0.5rem; }
+.reviewTag { margin-left: 0.6rem; font-size: 0.72rem; font-weight: 600; padding: 0.1rem 0.5rem; border-radius: 999px; background: #fff3d6; color: #8a5a00; vertical-align: middle; }
+.fieldName { text-transform: none; letter-spacing: 0; font-size: 0.9rem; color: var(--text); background: none; width: 10rem; }
+.fieldName label { color: inherit; font-size: inherit; }
+.input { width: 100%; min-width: 6rem; }
+.amount { font-variant-numeric: tabular-nums; }
+.null { color: var(--muted); font-style: italic; font-size: 0.85rem; }
+.rowError td, .rowError th { background: var(--error-soft); }
+.rowWarning td, .rowWarning th { background: var(--warning-soft); }
+.issueError { color: var(--error); font-size: 0.86rem; }
+.issueWarning { color: var(--warning); font-size: 0.86rem; }
+.issueList { margin: 0 0 1rem; padding-left: 1.2rem; }
+.issueList li { margin: 0.2rem 0; }
+.addLine { margin: 0.5rem; }
+.corrections { margin-top: 1rem; font-size: 0.88rem; }
+.corrections summary { cursor: pointer; color: var(--accent); }
+
+.page { margin-bottom: 0.9rem; }
+.page h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+.pre { white-space: pre-wrap; word-break: break-word; background: #fafbfc; border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem; max-height: 28rem; overflow: auto; margin: 0; }
+.pager { display: flex; justify-content: space-between; margin-top: 1rem; }
+.nowrap { white-space: nowrap; font-size: 0.85rem; }

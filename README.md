@@ -3,34 +3,75 @@
 Upload invoices (PDF, scanned images, spreadsheets), extract structured data with an LLM plus a
 rule-based fallback, validate it, and search it through a REST API and a Next.js UI.
 
-> **Status:** Phases 1-5 and 7 of 8 done: ingestion, extraction (Gemini + rules + grounding), validation,
-> worker, full REST API and search; synthetic dataset generator and evaluation (results below, measured
-> by `scripts/evaluate.py`). **The Next.js frontend (Phase 6) is not built yet.** Final docs follow in
-> Phase 8; this README is completed then.
+> **Status:** Phases 1-7 of 8 done: ingestion, extraction (Gemini + rules + grounding), validation,
+> worker, full REST API and search, Next.js frontend, synthetic dataset generator and evaluation
+> (results below, measured by `scripts/evaluate.py`). Final docs and docker-compose follow in Phase 8;
+> this README is completed then.
 
-## Quick start (Windows, backend only)
+## Quick start (Windows)
 
-Requires Python 3.11+ and, for scanned PDFs and images, [Tesseract OCR](https://github.com/UB-Mannheim/tesseract/wiki)
-(the installer does not add it to PATH; set its full path in `.env`, e.g.
-`TESSERACT_CMD=C:\Program Files\Tesseract-OCR\tesseract.exe`).
+Requires Python 3.11+, Node.js 20+ (tested with Node 26 / npm 11) and, for scanned PDFs and images,
+[Tesseract OCR](https://github.com/UB-Mannheim/tesseract/wiki) (the installer does not add it to PATH;
+set its full path in `.env`, e.g. `TESSERACT_CMD=C:\Program Files\Tesseract-OCR\tesseract.exe`).
+
+One-time setup, in PowerShell from the repository root:
 
 ```powershell
+copy .env.example .env                       # then edit: TESSERACT_CMD, optional GEMINI_API_KEY
 cd backend
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-copy ..\.env.example ..\.env      # optional: edit values
-uvicorn app.main:create_app --factory --reload --port 8000
+.\.venv\Scripts\python -m pip install -r requirements.txt
+cd ..\frontend
+npm install
+copy .env.example .env.local                 # optional: only if the API is not on localhost:8000
+cd ..
 ```
+
+Then run the three processes, each in its own PowerShell window, from the repository root:
+
+```powershell
+# 1. API  -> http://localhost:8000/docs
+cd backend; .\.venv\Scripts\python -m uvicorn app.main:create_app --factory --port 8000
+
+# 2. Worker (OCR, extraction, validation, embeddings)
+cd backend; .\.venv\Scripts\python -m app.worker
+
+# 3. Frontend -> http://localhost:3000
+cd frontend; npm run dev
+```
+
+For a production build of the frontend use `npm run build` and then `npm start` instead of `npm run dev`.
 
 - Health: <http://localhost:8000/api/v1/health>
 - OpenAPI docs: <http://localhost:8000/docs>
+- UI: <http://localhost:3000>
+
+## Frontend
+
+Next.js (App Router, TypeScript, plain CSS modules); the only runtime dependencies are `next`, `react`
+and `react-dom`. It reads the API base URL from `NEXT_PUBLIC_API_URL` (default
+`http://localhost:8000/api/v1`) and sends `NEXT_PUBLIC_API_KEY` as `X-API-Key` when set (visible in the
+browser, so only for local demos). The API's `CORS_ORIGINS` must include the UI's origin.
+
+| Page | What it does |
+|---|---|
+| Upload (`/`) | drag-and-drop or pick several files; each file has its own upload state (uploading, uploaded, failed, rejected with the API's message), then a live processing progress bar |
+| Documents (`/documents`) | table with status badges, progress bars (polled every 2 s while anything is queued or processing), filters (status, needs review, file type, supplier), pagination, "Reprocess failed" |
+| Document detail (`/documents/{id}`) | fields with confidence and source, field and line-item issues highlighted, inline edit and "Save correction" (PATCH, re-validated; correction history shown), extracted text per page (method, OCR confidence), processing history, Reprocess button |
+| Search (`/search`) | query box, keyword / semantic / hybrid toggle, filters (supplier, date and amount range, review, file type), matched terms highlighted, links to the document |
+
+Verified once end to end on this machine (API, worker and `npm run dev` running; 2026-12-05): uploaded
+`data/samples/multi_invoice.pdf` and `data/samples/invoices_eu.csv` in the UI, watched both reach
+COMPLETED, corrected a planted total mismatch inline (the issue cleared and the document left review),
+reprocessed the document (the correction was re-applied), and ran a hybrid search. There are no
+automated frontend tests; `npm run build` type-checks the code.
 
 By default the API uses a SQLite file at `backend/var/app.db` and stores uploads in `backend/var/uploads/`.
 
 ## Worker
 
-Heavy work (OCR, LLM, validation) runs in a separate process that claims jobs from the `jobs` table:
+Heavy work (OCR, LLM, validation) runs in a separate process that claims jobs from the `jobs` table
+(already started in the quick start above):
 
 ```powershell
 cd backend
@@ -141,6 +182,12 @@ backend/app/
 backend/tests/     pytest suite
 scripts/           generate_dataset.py (synthetic invoices + ground truth), evaluate.py (metrics report)
 reports/           evaluation.md / evaluation.json / test_results.txt (generated)
+frontend/
+  app/             page.tsx (Upload), documents/page.tsx (list), documents/[id]/ (detail, InvoiceCard),
+                   search/page.tsx, layout.tsx, globals.css
+  components/      Nav, StatusBadge, ProgressBar
+  lib/             api.ts (typed client, error envelope), types.ts (mirrors schemas.py), format.ts,
+                   usePolling.ts
 docs/design_decisions.md
 ```
 
