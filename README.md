@@ -30,18 +30,22 @@ Developed with Claude Code (AI-assisted) under the candidate's direction and rev
 ## Architecture
 
 ```mermaid
+```mermaid
 flowchart LR
-    UI["Next.js UI"] -->|upload| API["FastAPI /api/v1"]
-    API --> FS[("uploads<br/>UUID paths")]
-    API --> DB[("SQLite<br/>(PostgreSQL)")]
-    API -->|job id| Q{{"job table<br/>(Redis + RQ)"}}
-    Q --> W
-    subgraph W["Worker"]
-        direction LR
-        A[detect] --> B["ingest / OCR"] --> C[segment] --> D["extract<br/>Gemini or rules"] --> E[ground] --> F[validate] --> G["embed + index"]
-    end
-    W --> DB
-    DB --> API -->|"JSON, polled"| UI
+    UI["Next.js UI"] -->|"upload"| API["FastAPI REST API"]
+    API --> FS[("File storage")]
+    API --> DB[("Database: SQLite or PostgreSQL")]
+    API -->|"job"| Q["Job queue: DB table or Redis RQ"]
+    Q --> W1["Worker: detect file type"]
+    W1 --> W2["Read text or OCR"]
+    W2 --> W3["Split into invoices"]
+    W3 --> W4["Extract with Gemini or rules"]
+    W4 --> W5["Grounding check"]
+    W5 --> W6["Validate and find duplicates"]
+    W6 --> W7["Index for search"]
+    W7 --> DB
+    UI -->|"results, search, corrections"| API
+```
 ```
 
 Local mode (default, used for all testing): SQLite + FTS5, numpy vector search, a database job table
