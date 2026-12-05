@@ -121,3 +121,48 @@ Each entry: the decision, the alternatives considered, and why.
 **Decision:** `.env.example` sets `LLM_MODEL=gemini-3.5-flash-lite` and `EMBEDDING_MODEL=gemini-embedding-001`; the code reads names only from settings. On 2026-12-05 (google-genai 3.7.0) the API rejected `gemini-2.5-flash` with 404 "no longer available to new users" and recommended `gemini-3.5-flash-lite`; a probe call succeeded with it in ~2 s, with `gemini-3.5-flash` in ~25 s, while `gemini-3.8-flash` returned 503 (high demand). Both embedding models returned 3072-dim vectors. The opt-in live smoke test passes with these defaults.
 **Alternatives:** hardcode a model; use the newest/largest flash model.
 **Why:** a model that is actually available to this key, fast and cheap enough for per-invoice calls; switching models is a one-line `.env` edit.
+
+## Arithmetic checks only on complete data
+**Decision:** LINE_ITEM_MISMATCH needs quantity, unit price and amount; SUBTOTAL_MISMATCH needs a subtotal and every line amount; TOTAL_MISMATCH needs subtotal, tax and total. Missing required values are reported once as MISSING_FIELD. Quantity × unit price is rounded half-up to cents before comparing, and every comparison uses `VALIDATION_TOLERANCE`.
+**Alternatives:** treat a missing tax as 0; compare totals against computed values.
+**Why:** a missing value is an extraction gap, not proof of an arithmetic error. Reporting it as a mismatch would double-count it and inflate false positives in the evaluation.
+
+## Number and date sanity rules
+**Decision:** subtotal, tax, total and quantities must not be negative; line amounts and unit prices may be (discount lines). Any amount above `VALIDATION_MAX_AMOUNT` (default 10^12) is INVALID_NUMBER. An invoice date more than one day in the future is INVALID_DATE (the day of slack covers Dhaka vs. UTC). Unparseable dates and numbers are reported earlier, during extraction, because by validation time the value is already null.
+**Alternatives:** reject all negatives; no future-date slack.
+**Why:** catches planted and OCR errors without flagging legitimate discounts or same-day invoices from another time zone.
+
+## needs_review and severities
+**Decision:** MISSING_FIELD, INVALID_*, *_MISMATCH, DUPLICATE_* and NO_INVOICE_FOUND are errors. UNGROUNDED_VALUE and LOW_CONFIDENCE are warnings. An invoice needs review if it has any error, or a LOW_CONFIDENCE warning on a required field. A document needs review if any of its invoices does or it has a document-level error. Manually corrected fields are never reported as low confidence.
+**Alternatives:** warnings also trigger review.
+**Why:** this is what the spec describes, and it keeps the review queue focused. A low-confidence customer name alone does not block payment, but a low-confidence total does.
+
+## Duplicates: only the later record is flagged
+**Decision:** DUPLICATE_FILE is a document-level issue when an earlier-uploaded document has the same SHA-256. DUPLICATE_INVOICE is raised when an earlier document, or an earlier segment of the same document, has the same normalised supplier (case/punctuation folded, legal suffixes such as Ltd/Limited/Inc dropped) and the same invoice number. "Earlier" uses document upload time, not processing time. Duplicate files are still processed.
+**Alternatives:** flag both copies; reject duplicate uploads at the API.
+**Why:** the original stays clean and the copy points to it (`actual` holds the original's id). Reprocessing the original never flags it against its later copy. Processing duplicates anyway still gives the reviewer the extracted data to compare.
+
+## Validation issues carry a stage
+**Decision:** each issue has `stage` = `extraction` | `validation` | `duplicates`. Re-validation (after a manual correction or reprocess) recomputes validation and duplicate issues. It keeps extraction issues such as UNGROUNDED_VALUE, except for fields a person has since corrected.
+**Alternatives:** recompute everything; store only the latest run.
+**Why:** grounding needs the source text and the LLM output, which the stored invoice no longer has. Keeping those issues preserves the warning until a person resolves it.
+
+## Cross-verification by invoice number
+**Decision:** invoices of two documents are matched by invoice number reduced to letters and digits (`INV-0042` = `inv 0042`); repeated numbers are paired in document order. Matched pairs are compared on every scalar field (amounts within tolerance, text after normalisation, null vs. value counts as a difference). Line items are compared by count and by the sum of their amounts. Unmatched invoices are listed for each side.
+**Alternatives:** fuzzy matching on supplier + date + total; line-by-line comparison.
+**Why:** the invoice number is the stable business key across a PDF and its Excel export. Line descriptions are rarely worded or ordered identically across sources, so count and sum show real discrepancies without noise.
+
+## Pipeline streams pages and commits per page
+**Decision:** the worker saves and commits each page as soon as it is read, then reports progress (95% is split across pages, the rest is final bookkeeping). The segmenter consumes this stream, and each invoice is extracted, validated and committed as soon as its segment closes. Reprocessing first deletes the document's previous pages, invoices, issues and embeddings, so earlier manual corrections are lost on reprocess.
+**Alternatives:** one transaction per document; keep corrections across reprocess.
+**Why:** constant memory and short SQLite write locks for ~1000-page PDFs, and the API can show text and progress while processing runs. Carrying corrections over would require matching new segments to old ones, which reprocessing can change.
+
+## Worker failure handling
+**Decision:** `IngestionError` (corrupted, encrypted, empty, mismatched type, OCR unavailable for an image) and a missing document fail the job at once. Any other exception is logged as a `processing_error` event and retried with exponential backoff up to `JOB_MAX_ATTEMPTS`. `JobQueue.fail` moves the document to QUEUED on retry, or to FAILED with the error as `error_message` when no attempt is left. Each poll first recovers stale RUNNING jobs. Heartbeats are sent per page and per invoice.
+**Alternatives:** a heartbeat thread; retry everything.
+**Why:** the worker never crashes on bad input, and the document status always matches the job. A per-page heartbeat is enough: the longest step between heartbeats (one LLM call with its retries, about 3 min) is shorter than `JOB_STALE_SECONDS` (5 min).
+
+## Embeddings: Gemini when keyed, hashing fallback otherwise
+**Decision (for Phase 5):** a live call on 2026-12-05 with `EMBEDDING_MODEL=gemini-embedding-001` returned a 3072-dimensional vector in about 1 s with the current key. Semantic search will use it when `GEMINI_API_KEY` is set and fall back to a pure-numpy hashing vectorizer otherwise. Every stored vector records its model name, so vectors from different models are never compared.
+**Alternatives:** local sentence-transformers (ruled out: no PyTorch on this machine).
+**Why:** semantic search should still work fully offline, and switching models must never mix incompatible vectors.

@@ -218,6 +218,7 @@ class ValidationIssue(Base):
     invoice_id: Mapped[str | None] = mapped_column(ForeignKey("invoices.id", ondelete="CASCADE"), index=True)
     code: Mapped[str] = mapped_column(String(40), index=True)
     severity: Mapped[str] = mapped_column(String(10))  # error | warning
+    stage: Mapped[str] = mapped_column(String(16), default="validation")  # extraction | validation | duplicates
     field: Mapped[str | None] = mapped_column(String(64))
     message: Mapped[str] = mapped_column(Text)
     expected: Mapped[str | None] = mapped_column(Text)

@@ -55,6 +55,7 @@ class Settings(BaseSettings):
     # Validation
     validation_tolerance: float = Field(default=0.01, ge=0)
     low_confidence_threshold: float = Field(default=0.6, ge=0, le=1)
+    validation_max_amount: float = Field(default=1e12, gt=0)  # larger amounts are reported as absurd
 
     # API
     api_key: str | None = None

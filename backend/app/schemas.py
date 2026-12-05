@@ -83,3 +83,43 @@ class IssueData(BaseModel):
     message: str
     expected: str | None = None
     actual: str | None = None
+
+
+# --- cross-verification ---------------------------------------------------------------------------
+
+
+class FieldDifference(BaseModel):
+    """One field whose value differs between two matched invoices."""
+
+    field: str
+    value_a: str | None
+    value_b: str | None
+
+
+class InvoiceComparison(BaseModel):
+    """Two invoices matched by invoice number, and their differences (empty list = consistent)."""
+
+    invoice_number: str
+    invoice_a_id: str | None = None
+    invoice_b_id: str | None = None
+    differences: list[FieldDifference] = Field(default_factory=list)
+    consistent: bool = True
+
+
+class UnmatchedInvoice(BaseModel):
+    """An invoice found in only one of the two documents."""
+
+    invoice_id: str | None = None
+    invoice_number: str | None
+    total: Decimal | None = None
+
+
+class CrossVerifyResult(BaseModel):
+    """Result of comparing the invoices of document A with those of document B."""
+
+    document_a: str
+    document_b: str
+    matched: list[InvoiceComparison] = Field(default_factory=list)
+    only_in_a: list[UnmatchedInvoice] = Field(default_factory=list)
+    only_in_b: list[UnmatchedInvoice] = Field(default_factory=list)
+    consistent: bool = True

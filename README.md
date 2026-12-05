@@ -28,6 +28,24 @@ uvicorn app.main:create_app --factory --reload --port 8000
 
 By default the API uses a SQLite file at `backend/var/app.db` and stores uploads in `backend/var/uploads/`.
 
+## Worker
+
+Heavy work (OCR, LLM, validation) runs in a separate process that claims jobs from the `jobs` table:
+
+```powershell
+cd backend
+.\.venv\Scripts\python -m app.worker          # poll every WORKER_POLL_INTERVAL seconds
+.\.venv\Scripts\python -m app.worker --once   # process runnable jobs, then exit
+```
+
+The pipeline: detect type -> read pages (OCR where needed) -> split into invoices -> extract (Gemini or
+rules) -> grounding check -> validation (arithmetic, dates, numbers, confidence, duplicates) -> store.
+File problems (corrupted, encrypted, empty, wrong type) end as `FAILED` with a readable
+`error_message`. Other errors are retried with exponential backoff up to `JOB_MAX_ATTEMPTS`.
+
+The schema has no migrations yet. After pulling schema changes, delete `backend/var/app.db` so it is
+recreated.
+
 ## Tests
 
 ```powershell

@@ -14,7 +14,7 @@ from datetime import timedelta
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.models import Document, Job, JobStatus, ProcessingEvent, utcnow
+from app.models import Document, DocumentStatus, Job, JobStatus, ProcessingEvent, utcnow
 from app.storage.database import session_scope
 
 
@@ -102,7 +102,8 @@ class JobQueue(ABC):
 
     def fail(self, job_id: str, error: str, retryable: bool = True) -> JobStatus:
         """Record a failed attempt. Re-queue with exponential backoff while attempts remain,
-        otherwise mark FAILED. Returns the job's new status."""
+        otherwise mark FAILED. The document follows: QUEUED on retry, FAILED with ``error`` as its
+        ``error_message`` when no attempt is left. Returns the job's new status."""
         retry = False
         with session_scope(self.session_factory) as session:
             job = session.get(Job, job_id)
@@ -110,15 +111,21 @@ class JobQueue(ABC):
                 return JobStatus.FAILED
             job.last_error = error
             job.worker_id = None
+            document = session.get(Document, job.document_id)
             if retryable and job.attempts < job.max_attempts:
                 delay = self.retry_base_seconds * (2 ** max(0, job.attempts - 1))
                 job.status = JobStatus.QUEUED
                 job.available_at = utcnow() + timedelta(seconds=delay)
                 session.add(ProcessingEvent(document_id=job.document_id, job_id=job.id, event_type="job_retry_scheduled", message=f"Attempt {job.attempts} failed: {error}. Retrying in {delay:.0f}s", data={"attempt": job.attempts, "delay_seconds": delay}))
                 retry = True
+                if document is not None:
+                    document.status = DocumentStatus.QUEUED
             else:
                 job.status = JobStatus.FAILED
                 job.finished_at = utcnow()
+                if document is not None:
+                    document.status = DocumentStatus.FAILED
+                    document.error_message = error
                 session.add(ProcessingEvent(document_id=job.document_id, job_id=job.id, event_type="job_failed", message=f"Job failed after {job.attempts} attempt(s): {error}"))
             status = job.status
         if retry:
