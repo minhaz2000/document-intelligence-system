@@ -1,0 +1,82 @@
+# Production mode: PostgreSQL 16 + pgvector, Redis + RQ, API, worker, web.
+# NOT TESTED: written on a machine without Docker; see "Production mode" in README.md.
+#
+#   docker compose up --build              # then open http://localhost:3000
+#   docker compose up --build --scale worker=3
+#
+# GEMINI_API_KEY / LLM_MODEL / EMBEDDING_MODEL are read from .env when it exists (optional);
+# the values under `environment` take precedence over .env.
+
+x-backend: &backend
+  build: ./backend
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    DATABASE_URL: postgresql+psycopg://docintel:docintel@postgres:5432/docintel
+    QUEUE_BACKEND: rq
+    REDIS_URL: redis://redis:6379/0
+    UPLOAD_DIR: /data/uploads
+    TESSERACT_CMD: /usr/bin/tesseract
+    CORS_ORIGINS: '["http://localhost:3000"]'
+  volumes:
+    - uploads:/data/uploads # shared: the API writes uploads, workers read them
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: docintel
+      POSTGRES_PASSWORD: docintel # local demo credentials only
+      POSTGRES_DB: docintel
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docintel -d docintel"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    <<: *backend
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  worker:
+    <<: *backend
+    command: ["python", "-m", "app.worker"] # QUEUE_BACKEND=rq starts an RQ worker with scheduler
+    depends_on:
+      api:
+        condition: service_healthy # the API creates the tables and search structures on start-up
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+  uploads:

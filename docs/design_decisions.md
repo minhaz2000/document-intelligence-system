@@ -221,3 +221,18 @@ Each entry: the decision, the alternatives considered, and why.
 **Decision:** every page is a client component that calls the REST API directly from the browser (`frontend/lib/api.ts`, typed after `schemas.py`). Lists and the detail page poll every 2 s only while something is QUEUED or PROCESSING, and a new poll starts only after the previous one finished. The Upload page sends each file in its own `POST /documents` so each file shows its own state and error. Amounts stay strings end to end and are only grouped with commas for display. A correction sends only the changed fields; an empty input clears a value (`null`). The only dependencies are `next`, `react` and `react-dom` (plus TypeScript types).
 **Alternatives:** server components or a Next.js proxy route; server-sent events or WebSockets for progress; one multipart request for all files; a UI kit or data-fetching library.
 **Why:** the API already does all the work and allows the UI's origin via CORS, so a proxy adds nothing. Polling is what the spec asks for and needs no server changes. Separate requests give per-file feedback at the cost of a few extra requests. Strings avoid float rounding of money in the browser. Few dependencies keep the install small on a machine with little free disk.
+
+## docker-compose written but not run
+**Decision:** `docker-compose.yml` defines postgres (`pgvector/pgvector:pg16`), redis, api, worker and web. API and worker share one backend image (`backend/Dockerfile`: Python 3.12 slim + Debian's Tesseract) and one uploads volume; the worker starts after the API is healthy because the API creates the tables. `NEXT_PUBLIC_API_URL` is a build argument of the web image, pointing at `localhost:8000`, because the browser, not the web container, calls the API. `.env` is read when present for the Gemini settings; compose `environment` overrides the database, queue, upload and Tesseract settings.
+**Alternatives:** a separate migration/init service; a Next.js proxy so the browser only talks to the web container.
+**Why:** this machine has no Docker and too little disk to install it, so the file could not be run. It is kept small and follows the documented images and settings so that it is easy to check; the README says plainly that it is untested.
+
+## RQ worker runs with its scheduler
+**Decision:** in production mode `python -m app.worker` starts the RQ worker with `with_scheduler=True`.
+**Alternatives:** RQ's own `Retry`; re-dispatch retries immediately.
+**Why:** a failed job is re-dispatched with `enqueue_in` to honour the backoff in `jobs.available_at`, and RQ only runs delayed jobs when a worker runs the scheduler. Found while writing docker-compose; like the rest of the RQ path it has not been run against a real Redis.
+
+## Walkthrough uses only committed samples
+**Decision:** `data/samples/` also holds `bad_truncated.pdf` (667 bytes) from the generator, so the recorded demo (`docs/walkthrough_script.md`) works from a fresh clone without generating the dataset. Duplicate detection and cross-verification are shown by uploading `g047_digital.pdf` twice.
+**Alternatives:** generate the dataset before recording; add a scanned image sample.
+**Why:** the demo needs a broken file to show graceful failure, and the generated files are git-ignored. The steps and outcomes in the script were checked by running the same upload order against a fresh database in both rules and Gemini mode.

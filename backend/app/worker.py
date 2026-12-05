@@ -131,7 +131,8 @@ def _run_rq_worker(settings: Settings) -> None:
 
     from app.queue.rq_queue import RQ_QUEUE_NAME
 
-    RQWorker([RQ_QUEUE_NAME], connection=Redis.from_url(settings.redis_url)).work()
+    # The scheduler runs jobs pushed with ``enqueue_in`` (retry backoff); without it they never start.
+    RQWorker([RQ_QUEUE_NAME], connection=Redis.from_url(settings.redis_url)).work(with_scheduler=True)
 
 
 def main() -> None:
