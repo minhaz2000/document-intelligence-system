@@ -12,7 +12,7 @@ from app.models import Correction, Document, DocumentStatus, Embedding, Invoice,
 
 EXPECTED_TABLES = {
     "documents", "pages", "jobs", "processing_events", "invoices",
-    "line_items", "validation_issues", "corrections", "embeddings",
+    "line_items", "validation_issues", "corrections", "embeddings", "search_texts",
 }
 
 
@@ -68,10 +68,10 @@ def test_deleting_document_cascades(session_factory: sessionmaker[Session]) -> N
     with session_factory() as session:
         doc = _doc()
         invoice = Invoice(invoice_number="1")
-        invoice.corrections.append(Correction(field="total", old_value="1", new_value="2"))
         doc.invoices.append(invoice)
         session.add(doc)
         session.flush()
+        session.add(Correction(document_id=doc.id, invoice_id=invoice.id, segment_index=0, field="total", old_value="1", new_value="2"))
         session.add(Embedding(document_id=doc.id, invoice_id=invoice.id, model="hash", dim=2, vector=b"\x00" * 8, content_hash="h"))
         session.commit()
         session.delete(doc)
@@ -79,3 +79,22 @@ def test_deleting_document_cascades(session_factory: sessionmaker[Session]) -> N
         assert session.query(Invoice).count() == 0
         assert session.query(Correction).count() == 0
         assert session.query(Embedding).count() == 0
+
+
+def test_deleting_invoice_keeps_its_corrections(session_factory: sessionmaker[Session]) -> None:
+    """Reprocessing deletes invoice rows with a bulk DELETE: corrections must survive, unlinked."""
+    from sqlalchemy import delete
+
+    with session_factory() as session:
+        doc = _doc()
+        invoice = Invoice(invoice_number="1")
+        doc.invoices.append(invoice)
+        session.add(doc)
+        session.flush()
+        session.add(Correction(document_id=doc.id, invoice_id=invoice.id, segment_index=0, field="total", old_value="1", new_value="2"))
+        session.commit()
+        session.execute(delete(Invoice).where(Invoice.document_id == doc.id))
+        session.commit()
+        session.expire_all()
+        [row] = session.query(Correction).all()
+        assert row.invoice_id is None and row.document_id == doc.id and row.new_value == "2"

@@ -51,6 +51,11 @@ class Settings(BaseSettings):
     llm_retry_base_seconds: float = Field(default=1.0, ge=0)
     llm_timeout_seconds: float = Field(default=60.0, gt=0)
     llm_max_chunk_chars: int = Field(default=30000, ge=1000)  # segment text above this is split into several calls
+    embedding_dim: int = Field(default=768, ge=8, le=3072)  # Gemini output_dimensionality
+    hashing_dim: int = Field(default=2048, ge=64)  # offline hashing-vectorizer size
+
+    # Search
+    search_default_limit: int = Field(default=20, ge=1, le=200)
 
     # Validation
     validation_tolerance: float = Field(default=0.01, ge=0)

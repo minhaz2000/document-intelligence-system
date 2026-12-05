@@ -94,6 +94,7 @@ class Document(Base):
     jobs: Mapped[list[Job]] = relationship(back_populates="document", cascade="all, delete-orphan")
     events: Mapped[list[ProcessingEvent]] = relationship(back_populates="document", cascade="all, delete-orphan", order_by="ProcessingEvent.id")
     invoices: Mapped[list[Invoice]] = relationship(back_populates="document", cascade="all, delete-orphan", order_by="Invoice.segment_index")
+    corrections: Mapped[list[Correction]] = relationship(back_populates="document", cascade="all, delete-orphan", passive_deletes=True, order_by="Correction.id")
 
 
 class Page(Base):
@@ -189,7 +190,9 @@ class Invoice(Base):
     document: Mapped[Document] = relationship(back_populates="invoices")
     line_items: Mapped[list[LineItem]] = relationship(back_populates="invoice", cascade="all, delete-orphan", order_by="LineItem.position")
     issues: Mapped[list[ValidationIssue]] = relationship(back_populates="invoice", cascade="all, delete-orphan")
-    corrections: Mapped[list[Correction]] = relationship(back_populates="invoice", cascade="all, delete-orphan", order_by="Correction.id")
+    # Corrections outlive the invoice row: reprocessing deletes invoices, the FK is set to NULL and the
+    # pipeline re-links each correction to the re-extracted invoice of the same segment.
+    corrections: Mapped[list[Correction]] = relationship(back_populates="invoice", passive_deletes=True, order_by="Correction.id")
 
 
 class LineItem(Base):
@@ -229,18 +232,23 @@ class ValidationIssue(Base):
 
 
 class Correction(Base):
-    """A manual correction of one invoice field (old and new value kept for audit)."""
+    """A manual correction of one invoice field. Rows are never deleted while the document exists (audit
+    trail); ``segment_index`` + ``source_ref`` locate the invoice again after reprocessing."""
 
     __tablename__ = "corrections"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    invoice_id: Mapped[str] = mapped_column(ForeignKey("invoices.id", ondelete="CASCADE"), index=True)
+    document_id: Mapped[str] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"), index=True)
+    invoice_id: Mapped[str | None] = mapped_column(ForeignKey("invoices.id", ondelete="SET NULL"), index=True)
+    segment_index: Mapped[int] = mapped_column(Integer)
+    source_ref: Mapped[str | None] = mapped_column(String(255))
     field: Mapped[str] = mapped_column(String(64))
     old_value: Mapped[str | None] = mapped_column(Text)
     new_value: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
-    invoice: Mapped[Invoice] = relationship(back_populates="corrections")
+    document: Mapped[Document] = relationship(back_populates="corrections")
+    invoice: Mapped[Invoice | None] = relationship(back_populates="corrections")
 
 
 class Embedding(Base):
@@ -252,8 +260,22 @@ class Embedding(Base):
     document_id: Mapped[str] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"), index=True)
     invoice_id: Mapped[str | None] = mapped_column(ForeignKey("invoices.id", ondelete="CASCADE"), index=True)
     segment_index: Mapped[int | None] = mapped_column(Integer)
-    model: Mapped[str] = mapped_column(String(100))
+    model: Mapped[str] = mapped_column(String(100), index=True)
     dim: Mapped[int] = mapped_column(Integer)
     vector: Mapped[bytes] = mapped_column(LargeBinary)
     content_hash: Mapped[str] = mapped_column(String(64))
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class SearchText(Base):
+    """Searchable text of one invoice: ``fields`` (number, parties, line descriptions) and ``body`` (the
+    segment's page text). SQLite indexes it with an FTS5 table kept in sync by triggers; PostgreSQL with
+    a GIN ``tsvector`` index (see ``app.search.keyword``)."""
+
+    __tablename__ = "search_texts"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    invoice_id: Mapped[str] = mapped_column(ForeignKey("invoices.id", ondelete="CASCADE"), unique=True)
+    document_id: Mapped[str] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"), index=True)
+    fields: Mapped[str] = mapped_column(Text, default="")
+    body: Mapped[str] = mapped_column(Text, default="")

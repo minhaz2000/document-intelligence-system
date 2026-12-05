@@ -153,16 +153,56 @@ Each entry: the decision, the alternatives considered, and why.
 **Why:** the invoice number is the stable business key across a PDF and its Excel export. Line descriptions are rarely worded or ordered identically across sources, so count and sum show real discrepancies without noise.
 
 ## Pipeline streams pages and commits per page
-**Decision:** the worker saves and commits each page as soon as it is read, then reports progress (95% is split across pages, the rest is final bookkeeping). The segmenter consumes this stream, and each invoice is extracted, validated and committed as soon as its segment closes. Reprocessing first deletes the document's previous pages, invoices, issues and embeddings, so earlier manual corrections are lost on reprocess.
-**Alternatives:** one transaction per document; keep corrections across reprocess.
-**Why:** constant memory and short SQLite write locks for ~1000-page PDFs, and the API can show text and progress while processing runs. Carrying corrections over would require matching new segments to old ones, which reprocessing can change.
+**Decision:** the worker saves and commits each page as soon as it is read, then reports progress (95% is split across pages, the rest is final bookkeeping). The segmenter consumes this stream, and each invoice is extracted, validated, indexed and committed as soon as its segment closes. Reprocessing first deletes the document's previous pages, invoices, issues, search texts and embeddings, but never its corrections (see below).
+**Alternatives:** one transaction per document.
+**Why:** constant memory and short SQLite write locks for ~1000-page PDFs, and the API can show text and progress while processing runs.
+
+## Manual corrections survive reprocessing
+**Decision:** every `PATCH /invoices/{id}` stores one `corrections` row per field (old and new value) and is never deleted while the document exists. A correction row carries its `document_id`, `segment_index` and `source_ref` (`pages 3-4`, `Sheet1!row 7`); its `invoice_id` is `ON DELETE SET NULL`. When reprocessing deletes the old invoice rows, the corrections are only unlinked. After each invoice is re-extracted, the pipeline finds corrections with the same document, segment index and source reference, re-links all of them to the new invoice, applies the latest value per field (`field_source = manual`, confidence 1.0) before validation, and logs a `corrections_reapplied` event. Corrections whose segment no longer exists (for example after OCR changes the segmentation) stay unlinked for audit and are reported in a `corrections_not_reapplied` event.
+**Alternatives:** delete corrections on reprocess; match the new invoice by invoice number.
+**Why:** a reviewer's work must not disappear when someone reprocesses a document, and the audit trail must stay complete. Segment index plus source reference identifies the same part of the same file across runs. The invoice number is itself a correctable, extracted value, so it is not a reliable key. Requiring the source reference to match as well means a correction is never applied to a different part of the document.
 
 ## Worker failure handling
 **Decision:** `IngestionError` (corrupted, encrypted, empty, mismatched type, OCR unavailable for an image) and a missing document fail the job at once. Any other exception is logged as a `processing_error` event and retried with exponential backoff up to `JOB_MAX_ATTEMPTS`. `JobQueue.fail` moves the document to QUEUED on retry, or to FAILED with the error as `error_message` when no attempt is left. Each poll first recovers stale RUNNING jobs. Heartbeats are sent per page and per invoice.
 **Alternatives:** a heartbeat thread; retry everything.
 **Why:** the worker never crashes on bad input, and the document status always matches the job. A per-page heartbeat is enough: the longest step between heartbeats (one LLM call with its retries, about 3 min) is shorter than `JOB_STALE_SECONDS` (5 min).
 
-## Embeddings: Gemini when keyed, hashing fallback otherwise
-**Decision (for Phase 5):** a live call on 2026-12-05 with `EMBEDDING_MODEL=gemini-embedding-001` returned a 3072-dimensional vector in about 1 s with the current key. Semantic search will use it when `GEMINI_API_KEY` is set and fall back to a pure-numpy hashing vectorizer otherwise. Every stored vector records its model name, so vectors from different models are never compared.
-**Alternatives:** local sentence-transformers (ruled out: no PyTorch on this machine).
-**Why:** semantic search should still work fully offline, and switching models must never mix incompatible vectors.
+## Embeddings: Gemini when keyed, hashing fallback always
+**Decision:** the worker stores two vectors per invoice: one from a pure-numpy hashing vectorizer (signed feature hashing of words, word bigrams and character trigrams, 2048 dims, always available) and, when `GEMINI_API_KEY` and `EMBEDDING_MODEL` are set, one from Gemini (`output_dimensionality = EMBEDDING_DIM`, default 768, task type `RETRIEVAL_DOCUMENT` / `RETRIEVAL_QUERY`). The model id stored with each vector includes the size (`gemini-embedding-001@768`, `hashing-v1-2048`), and search only compares vectors with the same id. Semantic search uses Gemini if vectors exist for it and the query embeds successfully, and falls back to hashing otherwise. An embedding failure in the worker logs an `embedding_failed` event; the document still completes. The text embedded is the key invoice fields plus the first 6000 characters of the segment text. A live call on 2026-12-05 returned 768-dim vectors in about 1 s, and the opt-in live test checks that related text ranks higher.
+**Alternatives:** local sentence-transformers (ruled out: no PyTorch on this machine); Gemini only; 3072 dims.
+**Why:** semantic search keeps working offline, during a Gemini outage, and for documents processed before a key was added. 768 dims keep storage at 3 KB per vector and stay under pgvector's 2000-dim index limit. Gemini's quality is only slightly lower at 768 than at 3072 dims. Vectors from different models or sizes are never mixed.
+
+## Search unit is the invoice; keyword index via FTS5 / tsvector
+**Decision:** search returns invoices (with their document). Each invoice has one `search_texts` row: `fields` (number, supplier, customer, currency, date, total, line descriptions) and `body` (its segment's page text; empty for spreadsheet rows, whose sheet text would otherwise match every row). SQLite indexes it with an FTS5 external-content table kept in sync by triggers, which also fire on the FK cascade when reprocessing deletes invoices. Ranking is BM25 with `fields` weighted 4× `body`, and results include a `snippet()` marked with « ». PostgreSQL uses a GIN index on `to_tsvector('simple', fields || ' ' || body)` with `ts_rank` / `ts_headline`. User input is reduced to `\w+` tokens before it reaches FTS syntax. Each whitespace-separated term becomes a phrase (`INV-2024-0042` → `"inv 2024 0042"`) and terms are OR-ed.
+**Alternatives:** index pages instead of invoices; AND semantics; pass the query through as FTS syntax.
+**Why:** users look for invoices, and filters (supplier, date, amount) live on invoices. OR plus BM25 still ranks the documents with the most matched terms first while tolerating extra words. Sanitising the input means no query can raise an FTS syntax error or inject operators.
+
+## Hybrid search with reciprocal rank fusion
+**Decision:** hybrid mode takes the top max(3 × limit, 50) results from the keyword and semantic searches and ranks them by RRF: score = Σ 1/(60 + rank). Each hit reports its keyword and semantic rank. Structured filters (status, needs_review, file type, supplier, invoice date range, total range) are a SQL subquery of invoice ids that restricts both searches.
+**Alternatives:** weighted sum of normalised scores.
+**Why:** BM25 and cosine scores are on unrelated scales. RRF needs no tuning or normalisation and is robust when one list is empty.
+
+## Query embedding runs in the request
+**Decision:** documents are embedded only by the worker. The search request embeds the query text itself: one short Gemini call, or a few microseconds of hashing.
+**Alternatives:** queue search requests.
+**Why:** a query must be embedded to search at all, and a single short call is not the heavy per-document work the spec keeps out of request threads. If the call fails, hashing answers instead.
+
+## Corrections update the keyword index, not the vectors
+**Decision:** after a correction the invoice's `search_texts.fields` row is rewritten in the request (cheap, so the corrected value is searchable at once). Its vectors are rebuilt on the next reprocess, which also re-applies the correction.
+**Alternatives:** re-embed in the request; queue an embedding job.
+**Why:** keeps Gemini calls out of request threads without adding a second job type. Field corrections change little of the embedded text, which is mostly the segment's page text.
+
+## Upload checks before queueing
+**Decision:** `POST /documents` streams each file to storage (size limit, SHA-256) and checks its type by magic bytes before queueing. Empty or oversized files are not stored and are reported as `REJECTED`. An unsupported, mismatched, corrupted-signature or encrypted file is stored as a `FAILED` document with the specific error message and no job. Valid files are `QUEUED`. The response has one entry per file and status 202. Only when no file was accepted at all does it return 400 (413 if every file was too large) in the standard error envelope. Corrupted content that only shows up while parsing (e.g. a broken PDF body) fails in the worker, without retry.
+**Alternatives:** check types only in the worker; reject the whole request on one bad file.
+**Why:** the user sees immediately which file was wrong and why, without a wasted job. One bad file never blocks the others in a multi-file upload.
+
+## Reprocess and correction concurrency
+**Decision:** `POST /documents/{id}/reprocess` returns 409 if the document already has a QUEUED or RUNNING job. `POST /jobs/reprocess-failed` re-queues every FAILED document without an active job. `PATCH /invoices/{id}` returns 409 while the document has an active job.
+**Alternatives:** allow parallel jobs; queue corrections.
+**Why:** a running job deletes and rebuilds the invoice rows, so editing or reprocessing at the same time could edit a row that is about to vanish. A 409 tells the client to retry once the job has finished.
+
+## PostgreSQL search paths are written but not run
+**Decision:** `PostgresKeywordIndex` and `PgVectorStore` (`CREATE EXTENSION vector`, an `embedding_vectors` mirror table with an untyped `vector` column, `<=>` cosine distance) are selected automatically when `DATABASE_URL` is PostgreSQL. The `embeddings` table keeps the float32 bytes in every mode.
+**Alternatives:** numpy search on PostgreSQL too.
+**Why:** the spec asks for tsvector + pgvector in production mode. This machine cannot run PostgreSQL (no Docker), so these classes have not been executed. The tests cover the shared logic and the SQLite implementations; of the PostgreSQL code only the tsquery builder is unit-tested.

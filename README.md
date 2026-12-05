@@ -3,10 +3,11 @@
 Upload invoices (PDF, scanned images, spreadsheets), extract structured data with an LLM plus a
 rule-based fallback, validate it, and search it through a REST API and a Next.js UI.
 
-> **Status:** Phase 3 of 8 — scaffold, configuration, models, storage/queue interfaces, health endpoint,
-> document ingestion (type detection, PDF text/OCR, image preprocessing, spreadsheets, CSV,
-> corrupted-file handling), and extraction (invoice segmentation, rule-based and Gemini extractors,
-> grounding check). Validation, the full API, frontend, evaluation and docs follow in later phases. This README is completed in the final phase.
+> **Status:** Phase 5 of 8 — backend complete: ingestion (type detection, PDF text/OCR, image
+> preprocessing, spreadsheets, CSV, corrupted-file handling), extraction (segmentation, Gemini + rules,
+> grounding), validation (rules, duplicates, cross-verification), worker with retries, the full REST API,
+> and keyword / semantic / hybrid search. Frontend, evaluation and final docs follow in later phases.
+> This README is completed in the final phase.
 
 ## Quick start (Windows, backend only)
 
@@ -39,12 +40,37 @@ cd backend
 ```
 
 The pipeline: detect type -> read pages (OCR where needed) -> split into invoices -> extract (Gemini or
-rules) -> grounding check -> validation (arithmetic, dates, numbers, confidence, duplicates) -> store.
+rules) -> grounding check -> re-apply earlier manual corrections -> validation (arithmetic, dates,
+numbers, confidence, duplicates) -> index for search (FTS + embeddings) -> store.
 File problems (corrupted, encrypted, empty, wrong type) end as `FAILED` with a readable
 `error_message`. Other errors are retried with exponential backoff up to `JOB_MAX_ATTEMPTS`.
 
 The schema has no migrations yet. After pulling schema changes, delete `backend/var/app.db` so it is
 recreated.
+
+## API (all under `/api/v1`, interactive docs at `/docs`)
+
+| Method | Path | Purpose |
+|---|---|---|
+| POST | `/documents` | upload one or more files (multipart field `files`); 202 with a document id and job id per file |
+| GET | `/documents` | list; filters `status`, `needs_review`, `file_type`, `supplier`, `date_from`/`date_to`, `amount_min`/`amount_max`; `page`, `page_size` |
+| GET | `/documents/{id}` | metadata, status, progress, latest job |
+| GET | `/documents/{id}/results` | invoices, line items, validation issues, corrections |
+| GET | `/documents/{id}/text` | extracted text per page (`offset`, `limit`) |
+| GET | `/documents/{id}/history` | processing events |
+| POST | `/documents/{id}/reprocess` | queue a new run (manual corrections are kept and re-applied) |
+| GET / PATCH | `/invoices/{id}` | read / manually correct fields (stored as old/new values, re-validated) |
+| GET | `/jobs/{id}` | job status, attempts, progress |
+| POST | `/jobs/reprocess-failed` | re-queue every FAILED document |
+| GET | `/search?q=&mode=keyword\|semantic\|hybrid` | invoice search with the same filters as the list |
+| POST | `/cross-verify` | `{document_a, document_b}`: match invoices by number, report field differences |
+| GET | `/health` | liveness, DB, LLM/Tesseract availability (never requires the API key) |
+
+When `API_KEY` is set, every endpoint except `/health` requires the header `X-API-Key`. Errors always
+have the shape `{"error": {"code", "message", "details"}}`.
+
+Semantic search uses Gemini embeddings (`EMBEDDING_MODEL`, `EMBEDDING_DIM`) when a key is set, and an
+offline hashing vectorizer otherwise; both are stored, so search keeps working without the API.
 
 ## Tests
 
@@ -54,8 +80,8 @@ cd backend
 ```
 
 OCR tests use the real Tesseract from `TESSERACT_CMD` (or PATH) and are skipped with a clear reason
-when it is not installed. Unit tests mock the LLM. One opt-in smoke test calls the real Gemini API
-(needs `GEMINI_API_KEY` and `LLM_MODEL` in `.env`):
+when it is not installed. Unit tests mock the LLM. Opt-in smoke tests call the real Gemini API for
+extraction and embeddings (need `GEMINI_API_KEY`, `LLM_MODEL` and `EMBEDDING_MODEL` in `.env`):
 
 ```powershell
 $env:RUN_LIVE_LLM = "1"; .\.venv\Scripts\python -m pytest -q -m live
@@ -67,16 +93,21 @@ $env:RUN_LIVE_LLM = "1"; .\.venv\Scripts\python -m pytest -q -m live
 backend/app/
   config.py        settings from env / .env
   models.py        SQLAlchemy models (documents, pages, jobs, processing_events, invoices,
-                   line_items, validation_issues, corrections, embeddings)
+                   line_items, validation_issues, corrections, embeddings, search_texts)
   storage/         database.py (engine/session, SQLite WAL), files.py (upload storage, SHA-256)
   queue/           base.py (shared job lifecycle), db_queue.py (local), rq_queue.py (Redis/RQ)
   ingestion/       detect.py (magic bytes), pdf.py (page streaming + OCR fallback), ocr.py (Tesseract),
                    image_preprocess.py, images.py (JPEG/PNG/TIFF frames), spreadsheet.py (XLSX/XLS/CSV)
   extraction/      segmenter.py (multi-invoice split), rule_extractor.py, llm_extractor.py (Gemini),
                    prompts.py, grounding.py (anti-hallucination), normalize.py, service.py (orchestration)
-  api/health.py    GET /api/v1/health
+  validation/      rules.py, duplicates.py, crossverify.py, corrections.py, service.py
+  search/          embeddings.py (Gemini + hashing), vector_store.py (numpy / pgvector),
+                   keyword.py (FTS5 / tsvector), indexer.py, service.py (hybrid RRF)
+  api/             documents.py, jobs.py, corrections.py (invoices), search.py, crossverify.py, health.py
+  pipeline.py      document processing run by the worker
+  worker.py        job loop with retries, heartbeat, stale-job recovery
   errors.py        uniform error JSON
-  deps.py          settings + optional X-API-Key auth
+  deps.py          settings, session, queue, storage, search + optional X-API-Key auth
 backend/tests/     pytest suite
 docs/design_decisions.md
 ```

@@ -15,10 +15,11 @@ from app.extraction.llm_extractor import GeminiClient, LlmExtractor
 from app.extraction.segmenter import Segment
 from app.extraction.service import ExtractionService
 from app.ingestion.base import PageResult
+from app.search.embeddings import GeminiEmbedder
 
 pytestmark = [
     pytest.mark.live,
-    pytest.mark.skipif(os.environ.get("RUN_LIVE_LLM") != "1", reason="live LLM test: set RUN_LIVE_LLM=1 (needs GEMINI_API_KEY and LLM_MODEL)"),
+    pytest.mark.skipif(os.environ.get("RUN_LIVE_LLM") != "1", reason="live LLM test: set RUN_LIVE_LLM=1 (needs GEMINI_API_KEY, LLM_MODEL and EMBEDDING_MODEL)"),
 ]
 
 INVOICE_TEXT = """Acme Trading Ltd
@@ -55,3 +56,13 @@ def test_live_gemini_extraction_is_valid_json_and_grounded(live_settings: Settin
     assert outcome.invoice.extraction_method == "llm", outcome.notes
     assert [issue for issue in outcome.issues if issue.code == "UNGROUNDED_VALUE"] == []
     assert outcome.invoice.invoice_date is not None and outcome.invoice.invoice_date.isoformat() == "2024-03-15"
+
+
+def test_live_gemini_embeddings_rank_related_text_higher(live_settings: Settings) -> None:
+    if not live_settings.embedding_model:
+        pytest.skip("EMBEDDING_MODEL must be set in .env for the live embedding test")
+    embedder = GeminiEmbedder(live_settings.embedding_model, live_settings.embedding_dim, api_key=live_settings.gemini_api_key)
+    documents = embedder.embed([INVOICE_TEXT, "Quarterly cleaning services for office premises"], "document")
+    query = embedder.embed(["fasteners and metal hardware"], "query")[0]
+    assert documents.shape == (2, live_settings.embedding_dim)
+    assert documents[0] @ query > documents[1] @ query

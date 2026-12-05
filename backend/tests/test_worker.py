@@ -13,10 +13,11 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.config import Settings
 from app.ingestion import IngestionOptions
-from app.models import Document, DocumentStatus, Invoice, Job, JobStatus, ProcessingEvent, ValidationIssue, utcnow
+from app.models import Correction, Document, DocumentStatus, Invoice, Job, JobStatus, ProcessingEvent, ValidationIssue, utcnow
 from app.pipeline import DocumentProcessor
 from app.queue import DBQueue
 from app.storage.files import LocalFileStorage
+from app.validation.corrections import correct_invoice
 from app.validation.service import config_from_settings, refresh_document_review, validate_stored_invoice
 from app.worker import Worker
 from tests.factories import INVOICE_LINES, make_text_pdf, make_xlsx
@@ -264,14 +265,20 @@ def test_worker_recovers_stale_job(tmp_path: Path, session_factory, storage, que
     assert _doc(session_factory, doc_id).status == DocumentStatus.COMPLETED
 
 
+def _reprocess(factory: sessionmaker[Session], queue: DBQueue, worker: Worker, doc_id: str) -> None:
+    with factory() as session:
+        queue.enqueue(session, doc_id)
+        session.commit()
+    worker.run_until_idle()
+
+
 def test_revalidation_after_manual_correction(tmp_path: Path, settings, session_factory, storage, queue, worker) -> None:
     lines = [line.replace("Total: 247.50", "Total: 300.00") for line in INVOICE_LINES]
     doc_id, _ = _upload(session_factory, storage, queue, "bad.pdf", _pdf_bytes(tmp_path, lines))
     worker.run_until_idle()
     with session_factory() as session:
         invoice = session.scalars(select(Invoice).where(Invoice.document_id == doc_id)).one()
-        invoice.total = Decimal("247.50")
-        invoice.field_source = {**invoice.field_source, "total": "manual"}
+        correct_invoice(session, invoice, {"total": Decimal("247.50")})
         issues = validate_stored_invoice(session, invoice, config_from_settings(settings), TODAY)
         assert "TOTAL_MISMATCH" not in {i.code for i in issues}
         document = session.get(Document, doc_id)
@@ -280,3 +287,62 @@ def test_revalidation_after_manual_correction(tmp_path: Path, settings, session_
         session.commit()
     doc = _doc(session_factory, doc_id)
     assert not doc.invoices[0].needs_review and not doc.needs_review
+    assert doc.invoices[0].field_source["total"] == "manual" and doc.invoices[0].field_confidence["total"] == 1.0
+
+
+def test_reprocess_keeps_and_reapplies_manual_corrections(tmp_path: Path, session_factory, storage, queue, worker) -> None:
+    lines = [line.replace("Total: 247.50", "Total: 300.00") for line in INVOICE_LINES]
+    doc_id, _ = _upload(session_factory, storage, queue, "bad.pdf", _pdf_bytes(tmp_path, lines))
+    worker.run_until_idle()
+    with session_factory() as session:
+        invoice = session.scalars(select(Invoice).where(Invoice.document_id == doc_id)).one()
+        correct_invoice(session, invoice, {"total": Decimal("250.00"), "customer_name": "Globex Corp"})
+        correct_invoice(session, invoice, {"total": Decimal("247.50")})  # the latest value per field wins
+        session.commit()
+        old_invoice_id = invoice.id
+
+    _reprocess(session_factory, queue, worker, doc_id)
+
+    doc = _doc(session_factory, doc_id)
+    [invoice] = doc.invoices
+    assert invoice.id != old_invoice_id  # results were rebuilt
+    assert invoice.total == Decimal("247.50") and invoice.customer_name == "Globex Corp"
+    assert invoice.field_source["total"] == "manual" and invoice.field_source["customer_name"] == "manual"
+    assert invoice.field_source["invoice_number"] == "rules"  # untouched fields come from extraction
+    assert not invoice.needs_review and not doc.needs_review  # validation ran on the corrected values
+    with session_factory() as session:
+        rows = list(session.scalars(select(Correction).where(Correction.document_id == doc_id).order_by(Correction.id)))
+    # every correction row is kept as audit trail and re-linked to the new invoice
+    assert [(r.field, r.old_value, r.new_value) for r in rows] == [
+        ("total", "300.00", "250.00"),
+        ("customer_name", "Globex Corporation", "Globex Corp"),
+        ("total", "250.00", "247.50"),
+    ]
+    assert {r.invoice_id for r in rows} == {invoice.id}
+    event = next(e for e in doc.events if e.event_type == "corrections_reapplied")
+    assert event.data == {"invoice_id": invoice.id, "fields": ["customer_name", "total"]}
+
+    # a second reprocess re-applies them again
+    _reprocess(session_factory, queue, worker, doc_id)
+    assert _doc(session_factory, doc_id).invoices[0].total == Decimal("247.50")
+
+
+def test_correction_for_vanished_segment_is_kept_and_reported(tmp_path: Path, session_factory, storage, queue, worker) -> None:
+    doc_id, _ = _upload(session_factory, storage, queue, "inv.pdf", _pdf_bytes(tmp_path))
+    worker.run_until_idle()
+    with session_factory() as session:
+        invoice = session.scalars(select(Invoice).where(Invoice.document_id == doc_id)).one()
+        correct_invoice(session, invoice, {"tax": Decimal("22.50")})
+        invoice.source_ref = "pages 9-9"  # simulate a segment that the next run no longer produces
+        session.execute(update(Correction).where(Correction.document_id == doc_id).values(source_ref="pages 9-9"))
+        session.commit()
+
+    _reprocess(session_factory, queue, worker, doc_id)
+
+    doc = _doc(session_factory, doc_id)
+    assert doc.invoices[0].field_source["tax"] == "rules"
+    with session_factory() as session:
+        [row] = session.scalars(select(Correction).where(Correction.document_id == doc_id)).all()
+        assert row.invoice_id is None
+    event = next(e for e in doc.events if e.event_type == "corrections_not_reapplied")
+    assert event.data == {"count": 1}

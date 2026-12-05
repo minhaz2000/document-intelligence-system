@@ -47,8 +47,11 @@ def make_session_factory(engine: Engine) -> sessionmaker[Session]:
 
 
 def init_db(engine: Engine) -> None:
-    """Create all tables and indexes if they do not exist."""
+    """Create all tables, indexes and the dialect-specific search structures if they do not exist."""
+    from app.search import ensure_search_schema  # imported here: search depends on storage, not the reverse
+
     Base.metadata.create_all(engine)
+    ensure_search_schema(engine)
 
 
 def check_db(engine: Engine) -> bool:
