@@ -69,6 +69,30 @@ export default function DocumentsPage() {
         </button>
       </div>
 
+      {data && (
+        <div className={styles.summary} aria-label="Document counts">
+          <div className={styles.stat}>
+            <span className={styles.statValue}>{data.total}</span>
+            <span className={styles.statLabel}>Total</span>
+          </div>
+          <div className={`${styles.stat} ${styles.statOk}`}>
+            <span className={styles.statValue}>{data.items.filter((d) => d.status === "COMPLETED").length}</span>
+            <span className={styles.statLabel}>Completed</span>
+          </div>
+          <div className={`${styles.stat} ${styles.statWarn}`}>
+            <span className={styles.statValue}>{data.items.filter((d) => d.needs_review).length}</span>
+            <span className={styles.statLabel}>Needs review</span>
+          </div>
+          <div className={`${styles.stat} ${styles.statBad}`}>
+            <span className={styles.statValue}>{data.items.filter((d) => d.status === "FAILED").length}</span>
+            <span className={styles.statLabel}>Failed</span>
+          </div>
+          {data.total > data.items.length && (
+            <p className={styles.summaryNote}>Completed, needs review and failed count the documents on this page.</p>
+          )}
+        </div>
+      )}
+
       <form
         className={styles.filters}
         onSubmit={(e) => {

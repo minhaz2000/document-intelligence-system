@@ -1,18 +1,61 @@
-.header { background: var(--surface); border-bottom: 1px solid var(--border); }
-.nav { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; display: flex; align-items: center; gap: 0.25rem; height: 3.25rem; }
-.brand { font-weight: 700; margin-right: 1.5rem; }
-.navLink { padding: 0.45rem 0.8rem; border-radius: 6px; color: var(--text); text-decoration: none; }
-.navLink:hover { background: var(--hover); }
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
+}
+/* Thin brand-colour strip above the navigation */
+.header::before { content: ""; display: block; height: 3px; background: linear-gradient(90deg, var(--accent), #5b8def); }
+.nav { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; gap: 0.3rem; height: 3.6rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 700; font-size: 1.02rem; letter-spacing: -0.01em; margin-right: 1.75rem; color: var(--text); }
+/* Logo mark drawn in CSS: a rounded square with a folded "document" corner */
+.brand::before {
+  content: "";
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 6px;
+  background:
+    linear-gradient(225deg, rgba(255, 255, 255, 0.85) 0 22%, transparent 22%),
+    linear-gradient(135deg, var(--accent), #5b8def);
+  box-shadow: 0 1px 3px rgba(36, 86, 201, 0.35);
+}
+.navLink { padding: 0.45rem 0.85rem; border-radius: 8px; color: var(--muted); font-weight: 500; text-decoration: none; transition: background 0.15s, color 0.15s; }
+.navLink:hover { background: var(--hover); color: var(--text); }
 .navLink[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 
-.badge { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }
-.ok { background: #e3f5e9; color: #17663a; }
-.bad { background: #fde8e8; color: #a12020; }
-.busy { background: #e5efff; color: #1d4fb8; }
-.warn { background: #fff3d6; color: #8a5a00; }
-.neutral { background: #eef0f3; color: #4a5260; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.badge::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: currentColor; }
+.ok { background: var(--success-soft); color: var(--success); border-color: #bfe5cc; }
+.bad { background: #fde8e8; color: #a12020; border-color: #f6c4c4; }
+.busy { background: #e5efff; color: #1d4fb8; border-color: #c4d7fb; }
+.busy::before { animation: pulse 1.2s ease-in-out infinite; }
+.warn { background: #fff3d6; color: #8a5a00; border-color: #f4dc9f; }
+.neutral { background: #eef0f3; color: #4a5260; border-color: #dde1e7; }
 .muted { color: var(--muted); font-size: 0.85rem; }
 
-.progress { position: relative; height: 1.1rem; min-width: 7rem; background: #eef0f3; border-radius: 6px; overflow: hidden; }
-.progressFill { height: 100%; background: var(--accent); transition: width 0.4s ease; }
-.progressText { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 600; color: #1b2330; mix-blend-mode: normal; }
+@keyframes pulse { 50% { opacity: 0.3; transform: scale(0.75); } }
+
+.progress { position: relative; height: 1.15rem; min-width: 7.5rem; background: #e9edf3; border-radius: 999px; overflow: hidden; box-shadow: inset 0 1px 2px rgba(16, 24, 40, 0.08); }
+.progressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #5b8def);
+  transition: width 0.4s ease;
+}
+/* Finished bars turn green (aria-valuenow is set by ProgressBar) */
+.progress[aria-valuenow="100"] .progressFill { background: linear-gradient(90deg, #1f8a4c, #34a865); }
+.progressText { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; color: #1b2330; text-shadow: 0 0 3px rgba(255, 255, 255, 0.9); font-variant-numeric: tabular-nums; }

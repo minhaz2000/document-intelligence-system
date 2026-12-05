@@ -1,8 +1,17 @@
-.titleRow { display: flex; justify-content: space-between; align-items: center; }
-.filters { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; margin-bottom: 1rem; }
-.filters > div { display: flex; flex-direction: column; gap: 0.2rem; }
-.filterButtons { flex-direction: row !important; gap: 0.5rem !important; }
+.titleRow { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.25rem; }
+.titleRow h1 { margin: 0; }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 0.8rem 1rem; box-shadow: var(--shadow); }
+.statValue { display: block; font-size: 1.55rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.statLabel { display: block; font-size: 0.8rem; color: var(--muted); }
+.statOk { border-left-color: #1f8a4c; }
+.statWarn { border-left-color: #d49a1a; }
+.statBad { border-left-color: #c0392b; }
+.summaryNote { grid-column: 1 / -1; margin: -0.25rem 0 0; font-size: 0.78rem; color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: flex-end; margin-bottom: 1.25rem; padding: 1rem 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.filters > div { display: flex; flex-direction: column; gap: 0.25rem; }
+.filterButtons { flex-direction: row !important; gap: 0.5rem !important; margin-left: auto; }
 .error { color: var(--error); font-size: 0.8rem; margin-top: 0.2rem; }
-.nowrap { white-space: nowrap; font-size: 0.85rem; }
-.empty { text-align: center; color: var(--muted); padding: 2rem; }
+.nowrap { white-space: nowrap; font-size: 0.85rem; color: var(--muted); }
+.empty { text-align: center; color: var(--muted); padding: 2.5rem; }
 .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; color: var(--muted); font-size: 0.9rem; }
